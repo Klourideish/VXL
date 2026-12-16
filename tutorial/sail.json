@@ -1,0 +1,19 @@
+{
+  "simulation_hz": 120, "ticks": 380,
+  "events": [
+    {"tick":0, "action":"a", "player":1, "down":true},
+    {"tick":1, "action":"a", "player":1, "down":false},
+    {"tick":1, "action":"right", "player":1, "down":true},
+    {"tick":61, "action":"right", "player":1, "down":false},
+    {"tick":61, "action":"left", "player":1, "down":true},
+    {"tick":181, "action":"left", "player":1, "down":false},
+    {"tick":181, "action":"right", "player":1, "down":true},
+    {"tick":365, "action":"right", "player":1, "down":false}
+  ],
+  "checks": [
+    {"tick":1, "path":"phase", "equals":"sailing"},
+    {"tick":61, "path":"next", "equals":2},
+    {"tick":181, "path":"next", "equals":3},
+    {"tick":380, "path":"phase", "equals":"home"}
+  ]
+}

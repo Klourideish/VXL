@@ -1,0 +1,13 @@
+id = "contraption"
+version = "0.1"
+kind = "luau"
+runtime = "0.4"
+description = "Compose physical machines in an existing Rapier world. Attach articulated parts, transmit torque and tension, switch devices, and direct air and liquids through loose or fastened channels."
+dependencies = ["physics-3d@0.3"]
+interface = [
+    "new(world: VxlWorld3D, objects: {VxlMachinePart}?): VxlMachine",
+    "machine:add(part), machine:remove(part), machine:activate(part, on?)",
+    "machine:connect(a, b, mode?, pulley?, options?), machine:disconnect(a, b?)",
+    "machine:mass(part), machine:matrix(part), machine:air(x, y, z)",
+    "machine:step(dt, contacts?): {VxlMachineEvent}",
+]

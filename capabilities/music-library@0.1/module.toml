@@ -1,0 +1,16 @@
+id = "music-library"
+version = "0.1"
+kind = "native"
+runtime = "0.4"
+description = "Read-only local music library with background tempo, beat, accent and section analysis and a per-track cache."
+dependencies = []
+native_provides = ["music.library@1"]
+interface = [
+    "available(): boolean",
+    "roots(): {string}",
+    "scan(refresh: boolean?): {MusicTrack}",
+    "analyse(id: string): (string, number, MusicAnalysis?, string?)",
+    "forget(id: string): boolean",
+    "store(id: string, key: string, text: string): boolean",
+    "recall(id: string, key: string): string?",
+]

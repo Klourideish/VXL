@@ -1,0 +1,7 @@
+id = "session-link"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+description = "Opt-in player-hosted seat transport with discovery and a local phrase inbox."
+dependencies = []
+interface = ["step(): (string, number, number, {Packet}, string?)","send(seat: number, data: string): boolean"]

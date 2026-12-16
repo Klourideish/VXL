@@ -1,0 +1,14 @@
+id = "level-regions"
+version = "0.1"
+kind = "luau"
+runtime = "0.2"
+description = "Persistent ordered level regions, monotonic checkpoints, and durable named simulation signals independent of viewport visibility."
+dependencies = []
+interface = [
+    "compile(definitions: {RegionDefinition}, start_x: number?, start_y: number?): LevelRegions",
+    "locate(level: LevelRegions, x: number): LevelRegion",
+    "signals(initial: {[string]: boolean}?): SignalBus",
+    "SignalBus:read(channel: string): boolean",
+    "SignalBus:write(channel: string, value: boolean): boolean",
+    "SignalBus:snapshot(): {[string]: boolean}",
+]

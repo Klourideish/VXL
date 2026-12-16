@@ -1,0 +1,13 @@
+schema = 3
+id = "buoy"
+version = "1.0.0"
+title = "Buoy"
+description = "One button on a rolling sea. A small vector game without optional providers."
+entry = "main.luau"
+runtime = "0.4"
+players_min = 1
+players_max = 1
+simulation_hz = 120
+canvas_width = 1280
+launcher_input = "keyboard-mouse"
+capabilities = []

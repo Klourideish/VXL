@@ -1,0 +1,27 @@
+id = "visual-effects"
+version = "0.1"
+runtime = "0.4"
+kind = "luau"
+description = "Sample deterministic visual sequences, trails, beams, lights and bounded particles into reusable frames for canvas and spatial views."
+dependencies = []
+interface = [
+    "define(layers: {EffectLayer}): EffectDefinition",
+    "frame(budget: EffectBudget?): EffectFrame",
+    "pool(options: ParticleOptions?): ParticlePool",
+    "geometry(spatial: Spatial): EffectGeometry",
+    "random(seed: number, index: number, channel: number?): number",
+    "frame:reset(): ()",
+    "frame:sample(definition: EffectDefinition, age: number, context: EffectContext?): ()",
+    "frame:mesh(geometry: Mesh, model: Matrix, color: string, alpha: number, style: EffectStyle?): boolean",
+    "frame:trail(points: {Point | false}, width: number, color: string, alpha: number?): ()",
+    "frame:echo(geometry: Mesh, models: {Matrix | false}, color: string, alpha: number, style: EffectStyle?): ()",
+    "frame:light(point: Point, color: string, intensity: number, range: number): boolean",
+    "frame:each(visit: (EffectMark) -> ()): ()",
+    "frame:draw2d(view: EffectView?): (number, number, number)",
+    "frame:draw3d(spatial: Spatial, geometry: EffectGeometry?, camera: EffectView?): (number, number, number)",
+    "pool:spawn(particle: Particle): boolean",
+    "pool:step(ticks: number): ()",
+    "pool:sample(frame: EffectFrame, fraction: number?): ()",
+    "pool:snapshot(): ParticleSnapshot",
+    "pool:restore(snapshot: ParticleSnapshot): ()",
+]

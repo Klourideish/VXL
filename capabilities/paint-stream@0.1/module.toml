@@ -1,0 +1,12 @@
+id = "paint-stream"
+version = "0.1"
+runtime = "0.4"
+kind = "luau"
+description = "Apply ordered Pocket ink batches to a retained canvas and retain a compact journal for private reconnect recovery."
+interface = [
+    "new(canvas: PaintCanvas, paper: string, palette: {string}): PaintStream",
+    "PaintStream:apply(sequence: number, operations: {{number}}): (number, boolean)",
+    "PaintStream:after(sequence: number): (number, {{number}}, boolean)",
+    "PaintStream:seal(): ()",
+]
+dependencies = ["paint-canvas@0.1"]

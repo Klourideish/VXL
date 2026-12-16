@@ -1,0 +1,30 @@
+id = "world-hydraulics"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+native_provides = ["world.hydraulics@1"]
+description = "Conservative free-surface volumes, signed reach flows, gated apertures, terrain-derived spill paths and loaded hydraulic shafts."
+interface = [
+    "new(): HydraulicNetwork",
+    "HydraulicNetwork:basin(bed: number, area: number, volume: number?): number",
+    "HydraulicNetwork:link(a: number, b: number, sill: number, width: number, length: number?, opening: number?, oneway: boolean?): number",
+    "HydraulicNetwork:shape(id: number, bed: number, area: number): ()",
+    "HydraulicNetwork:aperture(link: number, sill: number, width: number): ()",
+    "HydraulicNetwork:gate(link: number, fraction: number): ()",
+    "HydraulicNetwork:source(id: number, rate: number): ()",
+    "HydraulicNetwork:patch(world: any, x0: number, z0: number, nx: number, nz: number, minY: number, maxY: number): (number, number)",
+    "HydraulicNetwork:refresh(world: any): ()",
+    "HydraulicNetwork:step(dt: number): ()",
+    "HydraulicNetwork:bed(id: number): number",
+    "HydraulicNetwork:level(id: number): number",
+    "HydraulicNetwork:volume(id: number): number",
+    "HydraulicNetwork:flow(link: number): number",
+    "HydraulicNetwork:fields(): (buffer, buffer)",
+    "HydraulicNetwork:wheel(link: number, tailwater: number, efficiency: number, radius: number, inertia: number, loadNm: number): number",
+    "HydraulicNetwork:load(wheel: number, loadNm: number): ()",
+    "HydraulicNetwork:shaft(wheel: number): HydraulicShaft",
+    "HydraulicNetwork:stats(): HydraulicStats",
+    "HydraulicNetwork:snapshot(): string",
+    "HydraulicNetwork:restore(data: string): ()",
+]
+dependencies = []

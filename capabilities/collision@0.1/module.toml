@@ -1,0 +1,21 @@
+id = "collision"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+native_provides = ["collision.query@1"]
+description = "Retained 2D and 3D collision queries, proximity, trigger events and continuous linear and angular casts without rigid bodies."
+dependencies = []
+interface = [
+    "world(dimensions: number): World",
+    "World:add(collider: Collider): number",
+    "World:remove(id: number): boolean",
+    "World:set_pose(id: number, x: number, y: number, angleOrZ: number?, qx: number?, qy: number?, qz: number?, qw: number?): ()",
+    "World:set_transform(id: number, pose: Transform): ()",
+    "World:set_transforms(posesById: {[number]: Transform}): ()",
+    "World:point(position: Vector, filter: Filter?): {Hit}",
+    "World:ray(origin: Vector, direction: Vector, distance: number, filter: Filter?): {Hit}",
+    "World:overlap(shape: Shape, filter: Filter?): {Hit}",
+    "World:near(shape: Shape, distance: number, filter: Filter?): {Hit}",
+    "World:cast(shape: Shape, displacement: Vector, filter: Filter?): {Hit}",
+    "World:events(dt: number, sweep: boolean?): ({Event}, {Event})",
+]

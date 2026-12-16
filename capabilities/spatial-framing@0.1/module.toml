@@ -1,0 +1,10 @@
+id = "spatial-framing"
+version = "0.1"
+kind = "luau"
+runtime = "0.1"
+description = "Track an evolving group of targets and fit its XY bounds in a pitched perspective camera."
+dependencies = []
+interface = [
+    "track(state: Tracking?, bounds: PlaneBounds, dt: number, settings: Response?): Tracking",
+    "distance(bounds: PlaneBounds, x: number, y: number, focal: number, half_width: number, half_height: number, pitch: number): number",
+]

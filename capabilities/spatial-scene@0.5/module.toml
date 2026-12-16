@@ -1,0 +1,31 @@
+id = "spatial-scene"
+version = "0.5"
+runtime = "0.4"
+kind = "native"
+description = "Prepared rigid regions, sparse edits, hierarchical queries, camera-dependent detail and mutable overlays."
+dependencies = []
+native_requires = ["spatial.mesh@1", "spatial.view@1", "spatial.draw@1"]
+interface = [
+    "Scene:retain_full_view(enable: boolean): ()",
+    "Scene:prime(): number",
+    "Scene:prepare(): Region",
+    "Region:size(): (number, number)",
+    "Scene:attach(region: Region, x: number, y: number, z: number, options: RegionOptions?): number",
+    "Scene:detach(id: number): boolean",
+    "Scene:move_region(id: number, x: number, y: number, z: number): ()",
+    "Scene:mask(id: number, row: number, hidden: boolean): ()",
+    "Scene:query_regions(x: number, z: number, radius: number): {number}",
+    "Scene:statistics(): SceneRegionStats",
+    "new(cell_size: number?): Scene",
+    "submit(geometry: Mesh | SurfaceSheet, instances: buffer, rows: number?): number",
+    "Scene:add(geometry: Mesh | SurfaceSheet | {DetailLevel}, model: Matrix | SpatialTransform?, settings: SceneOptions?): number",
+    "Scene:remove(id: number): boolean",
+    "Scene:set_geometry(id: number, geometry: Mesh | SurfaceSheet | {DetailLevel}): ()",
+    "Scene:set_material(id: number, settings: MaterialOptions?): ()",
+    "Scene:set_visible(id: number, visible: boolean): ()",
+    "Scene:set_transform(id: number, model: Matrix | SpatialTransform): ()",
+    "Scene:update(transforms: buffer, rows: number?): ()",
+    "Scene:query(x: number, z: number, radius: number, out: {number}?): {number}",
+    "Scene:draw(settings: SceneDrawOptions?): number",
+    "Scene:lod_counts(out: {number}?): {number}",
+]

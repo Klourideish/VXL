@@ -1,0 +1,15 @@
+id = "gameplay-effects"
+version = "0.1"
+runtime = "0.4"
+kind = "luau"
+description = "Deterministic game-supplied status effects, modifiers, event triggers, resistance and timed actions."
+dependencies = []
+interface = [
+    "new(definitions: table, options: table?): table",
+    "apply(engine: table, target: string | number, id: string, options: table?): (table?, string?, table)",
+    "remove(engine: table, target: string | number, id: string, reason: string?): (boolean, nil, table)",
+    "event(engine: table, target: (string | number)?, name: string, payload: table?): table",
+    "step(engine: table, ticks: number): table",
+    "stat(engine: table, target: string | number, key: string, base: number, context: table?): number",
+    "list(engine: table, target: string | number): table",
+]

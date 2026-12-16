@@ -1,0 +1,130 @@
+schema = 3
+id = "atlas-hair-portrait"
+title = "ATLAS / One portrait"
+description = "Portrait mounted from an exported recipe."
+version = "0.1.0"
+runtime = "0.4"
+entry = "main.luau"
+players_min = 1
+players_max = 1
+canvas_width = 1280
+simulation_hz = 120
+launcher_input = "keyboard-mouse"
+capabilities = [
+    "articulation@0.1",
+    "spatial-construction@0.1",
+    "spatial-material@0.4",
+    "spatial-optics@0.1",
+    "spatial-render@0.8",
+]
+
+[capacity]
+version = 1
+profile = "small"
+[capacity.simulation]
+script_mib = 144
+
+[[assets]]
+from = "shared/human@0.2/human.luau"
+to = "assets/human/human.luau"
+
+[[assets]]
+from = "shared/atlas-hair@0.1/surface/performance.luau"
+to = "assets/human/rig.luau"
+
+[[assets]]
+from = "shared/human@0.2/shape.luau"
+to = "assets/human/shape.luau"
+
+[[assets]]
+from = "shared/human@0.2/examples.luau"
+to = "assets/human/examples.luau"
+
+
+[[assets]]
+from = "shared/human@0.2/schema.json"
+to = "assets/human/schema.json"
+
+[[assets]]
+from = "shared/human@0.2/surface.skin"
+to = "assets/human/surface.skin"
+
+[[assets]]
+from = "shared/human@0.2/finish.skin"
+to = "assets/human/finish.skin"
+
+[[assets]]
+from = "shared/human@0.2/fields1.skin"
+to = "assets/human/fields1.skin"
+
+[[assets]]
+from = "shared/human@0.2/fields2.skin"
+to = "assets/human/fields2.skin"
+
+[[assets]]
+from = "shared/human@0.2/fields3.skin"
+to = "assets/human/fields3.skin"
+
+[[assets]]
+from = "shared/human@0.2/fields4.skin"
+to = "assets/human/fields4.skin"
+
+[[assets]]
+from = "shared/human@0.2/fields5.skin"
+to = "assets/human/fields5.skin"
+
+[[assets]]
+from = "shared/human@0.2/fields6.skin"
+to = "assets/human/fields6.skin"
+
+[[assets]]
+from = "shared/human@0.2/fields7.skin"
+to = "assets/human/fields7.skin"
+[[assets]]
+from = "shared/atlas-hair@0.1/surface/studio.luau"
+to = "assets/light/studio.luau"
+
+[[assets]]
+from = "shared/atlas-hair@0.1/surface/paint.luau"
+to = "assets/light/paint.luau"
+
+[[assets]]
+from = "shared/atlas-light@0.1/lights.luau"
+to = "assets/light/lights.luau"
+
+[[assets]]
+from = "shared/atlas-hair@0.1/surface/brush.luau"
+to = "assets/light/brush.luau"
+
+
+[[assets]]
+from = "shared/atlas-hair@0.1/cast.luau"
+to = "assets/hair/cast.luau"
+
+[[assets]]
+from = "shared/atlas-hair@0.1/scalp.luau"
+to = "assets/hair/scalp.luau"
+
+[[assets]]
+from = "shared/atlas-hair@0.1/locks.luau"
+to = "assets/hair/locks.luau"
+
+[[assets]]
+from = "shared/atlas-hair@0.1/groom.luau"
+to = "assets/hair/groom.luau"
+
+[[assets]]
+from = "shared/atlas-hair@0.1/motion.luau"
+to = "assets/hair/motion.luau"
+
+[[assets]]
+from = "shared/atlas-hair@0.1/recipe.luau"
+to = "assets/hair/recipe.luau"
+
+[[assets]]
+from = "shared/atlas-hair@0.1/tailor.luau"
+to = "assets/hair/tailor.luau"
+
+[[assets]]
+from = "shared/atlas-hair@0.1/pins.luau"
+to = "assets/hair/pins.luau"

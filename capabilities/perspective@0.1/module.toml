@@ -1,0 +1,16 @@
+id = "perspective"
+version = "0.1"
+kind = "luau"
+runtime = "0.2"
+description = "Perspective cameras, camera-space coordinate conversion, screen rays, near-plane clipping, and viewport-clipped vector surfaces."
+dependencies = []
+interface = [
+    "camera(options: CameraOptions, reuse: Camera?): Camera",
+    "to_camera(view: Camera, x: number, y: number, z: number): (number, number, number)",
+    "to_world(view: Camera, x: number, y: number, z: number): (number, number, number)",
+    "project(view: Camera, x: number, y: number, z: number): (number?, number?, number)",
+    "project_camera(view: Camera, x: number, y: number, z: number): (number?, number?, number)",
+    "project_polygon(view: Camera, vertices: {number}, output: {number}): number?",
+    "clip_segment(view: Camera, x1: number, y1: number, z1: number, x2: number, y2: number, z2: number): (number?, number?, number?, number?, number?, number?)",
+    "screen_ray(view: Camera, x: number, y: number): (number, number, number)",
+]

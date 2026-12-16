@@ -1,0 +1,35 @@
+{
+  "simulation_hz": 120,
+  "ticks": 2480,
+  "events": [
+    {"tick":0,"player":1,"action":"right","down":true},
+    {"tick":6,"player":1,"action":"x","down":true},
+    {"tick":9,"player":1,"action":"x","down":false},
+    {"tick":14,"player":1,"action":"a","down":true},
+    {"tick":17,"player":1,"action":"a","down":false},
+    {"tick":120,"player":1,"action":"y","down":true},
+    {"tick":123,"player":1,"action":"y","down":false},
+    {"tick":420,"player":1,"action":"y","down":true},
+    {"tick":423,"player":1,"action":"y","down":false},
+    {"tick":1200,"player":1,"action":"right","down":false},
+    {"tick":1200,"player":1,"action":"left","down":true},
+    {"tick":2400,"player":1,"action":"left","down":false},
+    {"tick":2408,"player":1,"action":"x","down":true},
+    {"tick":2411,"player":1,"action":"x","down":false},
+    {"tick":2440,"player":1,"action":"b","down":true},
+    {"tick":2443,"player":1,"action":"b","down":false}
+  ],
+  "checks": [
+    {"tick":12,"path":"done","equals":true},
+    {"tick":125,"path":"resident","equals":105},
+    {"tick":450,"path":"resident","equals":49},
+    {"tick":1200,"path":"cx","equals":258},
+    {"tick":1200,"path":"done","equals":false},
+    {"tick":2401,"path":"cx","equals":254},
+    {"tick":2401,"path":"done","equals":true},
+    {"tick":2401,"path":"restored","equals":1},
+    {"tick":2480,"path":"deliveries","equals":1},
+    {"tick":2480,"path":"automatic","equals":true},
+    {"tick":2480,"path":"bodies","equals":22}
+  ]
+}

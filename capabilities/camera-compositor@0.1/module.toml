@@ -1,0 +1,12 @@
+id = "camera-compositor"
+version = "0.1"
+kind = "luau"
+runtime = "0.4"
+description = "Persistent personal cameras, projection-based cooperative group framing and adaptive picture-in-picture composition."
+dependencies = []
+interface = [
+    "new(options: CompositorOptions?): Compositor",
+    "Compositor:update(dt: number, width: number, height: number, subjects: {CameraSubject}): ()",
+    "Compositor:views(alpha: number?): {CompositorView}",
+    "Compositor:state(): CompositorState",
+]

@@ -1,0 +1,17 @@
+id = "rig"
+version = "0.2"
+kind = "luau"
+runtime = "0.2"
+description = "Layered vector character rigs with keyframe sampling, pose blending, two-bone inverse kinematics, attachment queries, and bind-to-pose maps for continuous deformation."
+dependencies = []
+interface = [
+    "new(joints: {Joint}, layers: {Layer}): Model",
+    "pose(model: Model): Pose",
+    "clip(model: Model, frames: {Keyframe}, looping: boolean?): Clip",
+    "sample(clip: Clip, time: number, out: Pose?): Pose",
+    "draw(model: Model, pose: Pose, x: number, y: number, facing: number?, scale: number?, context: any?): ()",
+    "point(model: Model, pose: Pose, joint: string, x: number, y: number, facing: number?, scale: number?, local_x: number?, local_y: number?): (number, number)",
+    "blend(model: Model, from: Pose, to: Pose, weight: number, out: Pose?, options: BlendOptions?): Pose",
+    "solve_two_bone(dx: number, dy: number, first_length: number, second_length: number, options: TwoBoneOptions?): (number, number, number)",
+    "skin_transforms(model: Model, pose: Pose, out: {Affine}?): {Affine}",
+]

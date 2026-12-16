@@ -1,0 +1,19 @@
+id = "character-emotion"
+version = "0.2"
+runtime = "0.2"
+kind = "luau"
+description = "Seeded character emotion, visible social attention, persistent moods, threat anticipation and overlapping embodied performance gestures."
+dependencies = []
+interface = [
+    "new(personality: Personality?, seed: number?): EmotionActor",
+    "personality(actor: EmotionActor, options: Personality): Personality",
+    "predict(observer: Observer, candidate: Candidate, personality: Personality?): Threat?",
+    "event(actor: EmotionActor, kind: string, strength: number?, source: RelativeSource?): boolean",
+    "notice(actor: EmotionActor, observer: Observer, target: AttentionTarget, kind: string, strength: number?): boolean",
+    "gesture(actor: EmotionActor, name: string, strength: number?, seconds: number?, side: number?): boolean",
+    "override(actor: EmotionActor, expression: string?, strength: number?, seconds: number?): boolean",
+    "step(actor: EmotionActor, dt: number, context: EmotionContext?): EmotionSample",
+    "sample(actor: EmotionActor): EmotionSample",
+    "snapshot(actor: EmotionActor): EmotionSnapshot",
+    "restore(saved: EmotionSnapshot): EmotionActor",
+]

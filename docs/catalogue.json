@@ -1,0 +1,1416 @@
+[
+  {
+    "dependencies": [
+      "spatial-render@0.8",
+      "spatial-path@0.1"
+    ],
+    "description": "Explicit affine bind frames, constrained 3D limbs and chains, transported spline palettes, assisted weights and moving support locks.",
+    "id": "articulation",
+    "interface": [
+      "transform(model: SpatialModel?): Matrix",
+      "zyx(x: number, y: number, z: number, roll: number?, yaw: number?, pitch: number?, sx: number?, sy: number?, sz: number?): Matrix",
+      "compose(parent: Matrix, localFrame: Matrix): Matrix",
+      "point(m: Matrix, x: number, y: number, z: number): Vec3",
+      "vector(m: Matrix, x: number, y: number, z: number): Vec3",
+      "inverse(m: Matrix): Matrix",
+      "inverse_bind(rest: {Matrix}): {Matrix}",
+      "palette(inverseBind: {Matrix}, posed: {Matrix}, out: {Matrix}?): {Matrix}",
+      "inspect(m: Matrix): FrameReport",
+      "two_link(root: Vec3, target: Vec3, a: number, b: number, options: LimbOptions?): (Vec3, Vec3, LimbReport)",
+      "chain(points: {Vec3}, target: Vec3, options: ChainOptions?): ({Vec3}, ChainReport)",
+      "limit_rotation(q: {number}, axis: Vec3, options: RotationLimits): ({number}, RotationReport)",
+      "frames(points: {Vec3}, options: FrameOptions?): ({Matrix}, FrameStats)",
+      "spline(points: {Vec3}, intervals: number, options: FrameOptions?): ({Matrix}, FrameStats)",
+      "flow(intervals: number, path: (number) -> (number, number, number), side: number?): {Matrix}",
+      "weights(p: Vec3, segments: {WeightSegment}, override: {[number]: number}?): ({number}, {number}, number)",
+      "pin(support: Matrix, world: Vec3, generation: number): SupportLock",
+      "follow(lock: SupportLock, support: Matrix?, generation: number): (Vec3?, string?)",
+      "plant(lock: SupportLock?, desired: Vec3, weight: number, support: Matrix?, generation: number, breakDistance: number?): (Vec3, SupportLock?, string)",
+      "contact(target: Vec3, actual: Vec3, normal: Vec3): ContactReport"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Prepare deterministic expressive strokes and layered graphite, ink, paint, washes, hatching and paper artwork.",
+    "id": "artwork",
+    "interface": [
+      "stroke_path(path: string, options: VxlArtStroke?): string",
+      "bake(recipe: VxlArtRecipe): buffer",
+      "prepared_rgba(label: string, revision: number, parameters: string, inputs: {string}, width: number, height: number, build: () -> buffer): buffer",
+      "VxlArtImage:replace(rgba: buffer): ()",
+      "image(width: number, height: number, rgba: buffer): VxlArtImage",
+      "boil_frame(seconds: number, frames: number?, fps: number?): number"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "artwork.prepare@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.2"
+  },
+  {
+    "dependencies": [],
+    "description": "Validate and write lane charts, read beat and section markers, and find timeline positions.",
+    "id": "beatmap",
+    "interface": [
+      "chart(text: string?, lanes: number, duration: number): ({Note}?, string?)",
+      "encode(notes: {Note}): string",
+      "grid(text: string?, duration: number): ({beats: {Beat}, sections: {Section}}?, string?)",
+      "lower_bound(rows: {{t: number}}, time: number): number",
+      "phase(beats: {Beat}, time: number, period: number): (number, number, number)"
+    ],
+    "kind": "luau",
+    "runtime": "0.3",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Clip and transform independent 2D camera views. Follow targets with world limits, query visible world bounds, and convert coordinates.",
+    "id": "camera",
+    "interface": [
+      "draw(view: View, render: () -> ()): ()",
+      "world_to_screen(view: View, world_x: number, world_y: number): (number, number)",
+      "screen_to_world(view: View, screen_x: number, screen_y: number): (number, number)",
+      "bounds(view: View): (number, number, number, number)",
+      "follow(view: View, target_x: number, target_y: number, dt: number, settings: Follow): ()"
+    ],
+    "kind": "luau",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Persistent personal cameras, projection-based cooperative group framing and adaptive picture-in-picture composition.",
+    "id": "camera-compositor",
+    "interface": [
+      "new(options: CompositorOptions?): Compositor",
+      "Compositor:update(dt: number, width: number, height: number, subjects: {CameraSubject}): ()",
+      "Compositor:views(alpha: number?): {CompositorView}",
+      "Compositor:state(): CompositorState"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Seeded character emotion, visible social attention, persistent moods, threat anticipation and overlapping embodied performance gestures.",
+    "id": "character-emotion",
+    "interface": [
+      "new(personality: Personality?, seed: number?): EmotionActor",
+      "personality(actor: EmotionActor, options: Personality): Personality",
+      "predict(observer: Observer, candidate: Candidate, personality: Personality?): Threat?",
+      "event(actor: EmotionActor, kind: string, strength: number?, source: RelativeSource?): boolean",
+      "notice(actor: EmotionActor, observer: Observer, target: AttentionTarget, kind: string, strength: number?): boolean",
+      "gesture(actor: EmotionActor, name: string, strength: number?, seconds: number?, side: number?): boolean",
+      "override(actor: EmotionActor, expression: string?, strength: number?, seconds: number?): boolean",
+      "step(actor: EmotionActor, dt: number, context: EmotionContext?): EmotionSample",
+      "sample(actor: EmotionActor): EmotionSample",
+      "snapshot(actor: EmotionActor): EmotionSnapshot",
+      "restore(saved: EmotionSnapshot): EmotionActor"
+    ],
+    "kind": "luau",
+    "runtime": "0.2",
+    "version": "0.2"
+  },
+  {
+    "dependencies": [],
+    "description": "Compile numerical articulation, IK and attachment formulas once, then prepare ordered batches of spatial assembly actors with same-tick anchors and rigid skin palettes.",
+    "id": "character-pose",
+    "interface": [
+      "compile(definition: PoseGraph): PoseProgram",
+      "prepare(jobs: {PoseRequest}): {{[string]: Matrix}}",
+      "stats(): PoseStats"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "character.pose@1"
+    ],
+    "native_requires": [
+      "spatial.assembly@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Retained 2D and 3D collision queries, proximity, trigger events and continuous linear and angular casts without rigid bodies.",
+    "id": "collision",
+    "interface": [
+      "world(dimensions: number): World",
+      "World:add(collider: Collider): number",
+      "World:remove(id: number): boolean",
+      "World:set_pose(id: number, x: number, y: number, angleOrZ: number?, qx: number?, qy: number?, qz: number?, qw: number?): ()",
+      "World:set_transform(id: number, pose: Transform): ()",
+      "World:set_transforms(posesById: {[number]: Transform}): ()",
+      "World:point(position: Vector, filter: Filter?): {Hit}",
+      "World:ray(origin: Vector, direction: Vector, distance: number, filter: Filter?): {Hit}",
+      "World:overlap(shape: Shape, filter: Filter?): {Hit}",
+      "World:near(shape: Shape, distance: number, filter: Filter?): {Hit}",
+      "World:cast(shape: Shape, displacement: Vector, filter: Filter?): {Hit}",
+      "World:events(dt: number, sweep: boolean?): ({Event}, {Event})"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "collision.query@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Deterministic action buffering, attack phases, cancel windows, threshold events, and hitstop.",
+    "id": "combat-clock",
+    "interface": [
+      "update_buffer(remaining: number, pressed: boolean, duration: number, dt: number): number",
+      "phase(age: number, first: number, last: number, total: number, include_end: boolean?): 'windup' | 'active' | 'recovery' | 'done'",
+      "cancel_ready(age: number, first: number, last: number, buffer_remaining: number): boolean",
+      "hitstop(remaining: number, dt: number): (number, boolean)",
+      "crossed(previous: number, age: number, threshold: number): boolean"
+    ],
+    "kind": "luau",
+    "runtime": "0.2",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Companion and Pocket sessions with private interactive drawing surfaces and addressed edit acknowledgements.",
+    "id": "companion",
+    "interface": [
+      "open(options: VxlPocketOptions): (VxlPocketInkSession?, string?)",
+      "VxlPocketInkSession:info(): VxlPocketInfo",
+      "VxlPocketInkSession:qr(): {string}",
+      "VxlPocketInkSession:apk_qr(): {string}?",
+      "VxlPocketInkSession:players(): {VxlPocketPlayer}",
+      "VxlPocketInkSession:poll(): {VxlPocketInkEvent}",
+      "VxlPocketInkSession:diagnostics(): VxlPocketDiagnostics",
+      "VxlPocketInkSession:admission(accepting: boolean): (boolean, string?)",
+      "VxlPocketInkSession:view(player_id: number, view: VxlPocketInkView?): (boolean, string?, string?)",
+      "VxlPocketInkSession:public(view: VxlCompanionView?): (boolean, string?, string?)",
+      "VxlPocketInkSession:remove(player_id: number): (boolean, string?)",
+      "VxlPocketInkSession:microphone(player_id: number): VxlPocketMicrophone?",
+      "VxlPocketInkSession:ink_ack(player_id: number, surface: string, seq: number): (boolean, string?)",
+      "VxlPocketInkSession:ink_sync(player_id: number, surface: string, seq: number, ops: {VxlPocketInkOperation}, done: boolean): (boolean, string?)",
+      "VxlPocketInkSession:close(): ()"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "companion.session@1",
+      "companion.pocket@1",
+      "companion.ink@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.3"
+  },
+  {
+    "dependencies": [
+      "physics-3d@0.3"
+    ],
+    "description": "Compose physical machines in an existing Rapier world. Attach articulated parts, transmit torque and tension, switch devices, and direct air and liquids through loose or fastened channels.",
+    "id": "contraption",
+    "interface": [
+      "new(world: VxlWorld3D, objects: {VxlMachinePart}?): VxlMachine",
+      "machine:add(part), machine:remove(part), machine:activate(part, on?)",
+      "machine:connect(a, b, mode?, pulley?, options?), machine:disconnect(a, b?)",
+      "machine:mass(part), machine:matrix(part), machine:air(x, y, z)",
+      "machine:step(dt, contacts?): {VxlMachineEvent}"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Skin a connected vector contour with multiple bone influences, apply pose corrections, and form animated ribbons from paired edge curves.",
+    "id": "deform",
+    "interface": [
+      "new(knots: {Knot}, samples: number?): Contour",
+      "sample(contour: Contour, bones: {Affine}, out: {number}?, posed_knots: {number}?, correct: (({number}) -> ())?): {number}",
+      "ribbon(steps: number, edges: (number, number) -> (number, number, number, number), out: {number}?): {number}",
+      "wave(fraction: number, time: number, amplitude: number, rate: number, lag: number, phase: number?): number"
+    ],
+    "kind": "luau",
+    "runtime": "0.2",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Commit a bounded frame of rigid mesh effects once. Submit the same packets to multiple spatial views.",
+    "id": "effect-batch",
+    "interface": [
+      "new(capacity: number): EffectBatch",
+      "EffectBatch:prepare(frame: EffectFrame): number",
+      "EffectBatch:draw(): number"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "effects.batch@1"
+    ],
+    "native_requires": [
+      "spatial.draw@1",
+      "spatial.mesh@1",
+      "spatial.quality@1",
+      "spatial.view@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Deterministic fans and radial volleys, timed spawn schedules, and reusable ballistic particles. Games supply collision rules, visuals and random sources.",
+    "id": "emission",
+    "interface": [
+      "fan(center: number, count: number, spacing: number, spawn: (angle: number, index: number) -> ()): ()",
+      "ring(phase: number, count: number, spawn: (angle: number, index: number) -> ()): ()",
+      "due(events: {T}, cursor: number, elapsed: number, time: (event: T) -> number, spawn: (event: T) -> (), limit: number?): number",
+      "burst(particles: {P}, x: number, y: number, count: number, style: Burst, random: () -> number, style_particle: ((Particle) -> P)?): number",
+      "advance(particles: {Particle}, dt: number, retention: number?): ()"
+    ],
+    "kind": "luau",
+    "runtime": "0.2",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Deterministic game-supplied status effects, modifiers, event triggers, resistance and timed actions.",
+    "id": "gameplay-effects",
+    "interface": [
+      "new(definitions: table, options: table?): table",
+      "apply(engine: table, target: string | number, id: string, options: table?): (table?, string?, table)",
+      "remove(engine: table, target: string | number, id: string, reason: string?): (boolean, nil, table)",
+      "event(engine: table, target: (string | number)?, name: string, payload: table?): table",
+      "step(engine: table, ticks: number): table",
+      "stat(engine: table, target: string | number, key: string, base: number, context: table?): number",
+      "list(engine: table, target: string | number): table"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Flatten closed SVG curves to gameplay contours. Cut, merge and inspect polygons using Clipper2. A Polygon is a flat sequence of alternating x and y coordinates. Boolean operations use even-odd filling.",
+    "id": "geometry",
+    "interface": [
+      "flatten(svg: string, tolerance: number?): Polygon[]",
+      "boolean(operation: 'union' | 'difference' | 'intersection' | 'xor', subject: Polygon[], clip: Polygon[]): Polygon[]",
+      "to_svg(paths: Polygon[]): string",
+      "contains(paths: Polygon[], x: number, y: number): boolean",
+      "signed_area(paths: Polygon[]): number",
+      "bounds(paths: Polygon[]): { x: number, y: number, width: number, height: number }?"
+    ],
+    "kind": "native",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Compare finished artwork offline using tolerant alignment, silhouette and internal structure, directional edges, colour, composition, and detail.",
+    "id": "image-similarity",
+    "interface": [
+      "prepare(width: number, height: number, rgba: buffer, paper: string, options: {grid: number?, tolerance: number?}?): ImageReference",
+      "ImageReference:compare(rgba: buffer): ImageComparison"
+    ],
+    "kind": "native",
+    "runtime": "0.4",
+    "version": "0.2"
+  },
+  {
+    "dependencies": [],
+    "description": "Axis-separated platform character sweeps, moving supports, coyote time, buffered jumps, and variable jump height.",
+    "id": "kinematic",
+    "interface": [
+      "sweep_x(x: number, y: number, target_x: number, half_width: number, height: number, colliders: {Collider}, skin: number?): (number, Collider?)",
+      "sweep_y(x: number, y: number, target_y: number, half_width: number, height: number, colliders: {Collider}, skin: number?, carried: Collider?): (number, Collider?, boolean)",
+      "carry(x: number, y: number, support: Collider?): (number, number)",
+      "jump_timers(coyote: number, buffer: number, grounded: boolean, pressed: boolean, dt: number, assist: JumpAssist): (number, number)",
+      "cut_jump(velocity_y: number, held: boolean, can_cut: boolean, release_speed: number): (number, boolean)"
+    ],
+    "kind": "luau",
+    "runtime": "0.2",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Capacity-limited persistent item stacks of one, unique ownership and independent slot-based loadouts.",
+    "id": "kitbag",
+    "interface": [
+      "new(capacity: number, actors: number): Bag",
+      "add(bag: Bag, item: Item): (Item?, string?)",
+      "get(bag: Bag, id: number): Item?",
+      "owner(bag: Bag, id: number): number?",
+      "equipped(bag: Bag, actor: number, slot: string): Item?",
+      "equip(bag: Bag, actor: number, id: number): (boolean, string?)",
+      "unequip(bag: Bag, actor: number, slot: string): Item?",
+      "remove(bag: Bag, id: number): (Item?, string?)"
+    ],
+    "kind": "luau",
+    "runtime": "0.2",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Persistent ordered level regions, monotonic checkpoints, and durable named simulation signals independent of viewport visibility.",
+    "id": "level-regions",
+    "interface": [
+      "compile(definitions: {RegionDefinition}, start_x: number?, start_y: number?): LevelRegions",
+      "locate(level: LevelRegions, x: number): LevelRegion",
+      "signals(initial: {[string]: boolean}?): SignalBus",
+      "SignalBus:read(channel: string): boolean",
+      "SignalBus:write(channel: string, value: boolean): boolean",
+      "SignalBus:snapshot(): {[string]: boolean}"
+    ],
+    "kind": "luau",
+    "runtime": "0.2",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Manage local player sign-up, select who starts a match, and build balanced teams with deterministic bot fill.",
+    "id": "lobby",
+    "interface": [
+      "new(slots: number, initial_slot: number?): {boolean}",
+      "poll(joined: {boolean}, pressed: (number, Action) -> boolean, options: LobbyOptions?, on_change: ((number, boolean) -> ())?): number?",
+      "roster(joined: {boolean}, options: RosterOptions?): {RosterEntry}"
+    ],
+    "kind": "luau",
+    "runtime": "0.2",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Scalar interpolation, clamping and bounded movement for game rules and animation.",
+    "id": "math",
+    "interface": [
+      "clamp(value: number, minimum: number, maximum: number): number",
+      "lerp(start: number, finish: number, fraction: number): number",
+      "approach(current: number, target: number, max_delta: number): number"
+    ],
+    "kind": "luau",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Sample multichannel curves, layers and damped followers. Advance independent clocks with ordered markers for animation, gameplay, audio and score capture.",
+    "id": "motion",
+    "interface": [
+      "track(rows: {{number}}, options: TrackOptions?): Track",
+      "Track:sample(time: number, out: Pose?): Pose",
+      "curve(time: number, rows: {{number}}): ...number",
+      "ease(time: number, first: number, last: number): number",
+      "hold(time: number, start: number, up: number, down: number, finish: number): number",
+      "arc(time: number, first: number, last: number): number",
+      "ring(time: number, start: number, cycle: number, decay: number): number",
+      "phase(current: number, distance: number, stride: number, offset: number?): number",
+      "spring(state: Spring, goal: number, omega: number, damping: number, dt: number): number",
+      "layer(base: Pose, overlay: Pose, weight: number, options: LayerOptions?, out: Pose?): Pose",
+      "slerp(a: {number}, b: {number}, weight: number): {number}",
+      "transition(initial: Pose): Transition",
+      "Transition:start(target: Pose, duration: number, options: LayerOptions?): Pose",
+      "Transition:advance(dt: number, target: Pose?): Pose",
+      "clock(duration: number, cues: {Cue}?, options: ClockOptions?): Clock",
+      "Clock:advance(dt: number, tick: number?, substep: number?): {Event}",
+      "Clock:step(tick: number?, substep: number?): {Event}",
+      "Clock:seek(elapsed: number): number",
+      "Clock:hitstop(steps: number): ()",
+      "Clock:sample(alpha: number): number",
+      "Clock:read(consumer: string, emit: (Event) -> ()): number",
+      "merge(batches: {{Event}}): {Event}",
+      "catalog(kit: any): any",
+      "bank(prefixOrMap: string | {[string]: string}, moves: {any}?, runtime: VxlRuntime?): Bank",
+      "score(hz: number, capacity: number?): Score",
+      "Score:add(event: Event, path: string, pan: number?, gain: number?, loop: boolean?): number",
+      "Score:stop(tick: number, id: number, substep: number?): ()",
+      "Score:export(ticks: number): ScoreData"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Read-only local music library with background tempo, beat, accent and section analysis and a per-track cache.",
+    "id": "music-library",
+    "interface": [
+      "available(): boolean",
+      "roots(): {string}",
+      "scan(refresh: boolean?): {MusicTrack}",
+      "analyse(id: string): (string, number, MusicAnalysis?, string?)",
+      "forget(id: string): boolean",
+      "store(id: string, key: string, text: string): boolean",
+      "recall(id: string, key: string): string?"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "music.library@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Mutable opaque 2D paper with continuous strokes, fills, shapes, grouped undo and retained texture drawing.",
+    "id": "paint-canvas",
+    "interface": [
+      "new(width: number, height: number, background: string, history: number?): Canvas",
+      "Canvas:size(): (number, number)",
+      "Canvas:draw(x: number, y: number, width: number, height: number): ()",
+      "Canvas:begin(): ()",
+      "Canvas:commit(): ()",
+      "Canvas:stroke(x1: number, y1: number, x2: number, y2: number, width: number, ink: string): boolean",
+      "Canvas:shape(kind: 'line' | 'rect' | 'ellipse' | 'triangle' | 'diamond', x1: number, y1: number, x2: number, y2: number, width: number, ink: string, filled: boolean?): boolean",
+      "Canvas:polygon(points: {number}, ink: string): boolean",
+      "Canvas:fill(x: number, y: number, ink: string): boolean",
+      "Canvas:clear(): boolean",
+      "Canvas:reset(): boolean",
+      "Canvas:undo(): boolean",
+      "Canvas:redo(): boolean",
+      "Canvas:pixels(): buffer",
+      "Canvas:load(rgba: buffer): boolean"
+    ],
+    "kind": "native",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [
+      "paint-canvas@0.1"
+    ],
+    "description": "Apply ordered Pocket ink batches to a retained canvas and retain a compact journal for private reconnect recovery.",
+    "id": "paint-stream",
+    "interface": [
+      "new(canvas: PaintCanvas, paper: string, palette: {string}): PaintStream",
+      "PaintStream:apply(sequence: number, operations: {{number}}): (number, boolean)",
+      "PaintStream:after(sequence: number): (number, {{number}}, boolean)",
+      "PaintStream:seal(): ()"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [
+      "lobby@0.1"
+    ],
+    "description": "Build a slot-stable local party, schedule seeded event decks, assign rotating roles, and advance and score independent gameplay rounds.",
+    "id": "party",
+    "interface": [
+      "allocate(joined: {boolean}, size: number): {Participant}",
+      "new(players: {Participant}, seed: number): Session",
+      "random(session: Session): number",
+      "shuffle(session: Session, items: {T}): {T}",
+      "schedule(session: Session, ids: {string}, count: number): ()",
+      "next_event(session: Session): string?",
+      "begin_round(session: Session, id: string, duration: number, format: Format, countdown: number?): Round",
+      "advance(round: Round, dt: number, ready: boolean?): Phase",
+      "rank(values: {number}): {Placement}",
+      "settle(session: Session, values: {number}, award: Award?): {Placement}?"
+    ],
+    "kind": "luau",
+    "runtime": "0.2",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Perspective cameras, camera-space coordinate conversion, screen rays, near-plane clipping, and viewport-clipped vector surfaces.",
+    "id": "perspective",
+    "interface": [
+      "camera(options: CameraOptions, reuse: Camera?): Camera",
+      "to_camera(view: Camera, x: number, y: number, z: number): (number, number, number)",
+      "to_world(view: Camera, x: number, y: number, z: number): (number, number, number)",
+      "project(view: Camera, x: number, y: number, z: number): (number?, number?, number)",
+      "project_camera(view: Camera, x: number, y: number, z: number): (number?, number?, number)",
+      "project_polygon(view: Camera, vertices: {number}, output: {number}): number?",
+      "clip_segment(view: Camera, x1: number, y1: number, z1: number, x2: number, y2: number, z2: number): (number?, number?, number?, number?, number?, number?)",
+      "screen_ray(view: Camera, x: number, y: number): (number, number, number)"
+    ],
+    "kind": "luau",
+    "runtime": "0.2",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [
+      "physics-3d@0.3"
+    ],
+    "description": "Athletic articulation with rhythm-aware footwork, controllable airborne rotations, targeted physical grip, and editable movement poses.",
+    "id": "physical-character",
+    "interface": [
+      "spawn(world: World, options: AthleticCharacterOptions?): AthleticCharacter",
+      "bind(options: PhysicalCharacterOptions?): PhysicalCharacterBind",
+      "AthleticCharacter:drive(intent: AthleticCharacterIntent): ()",
+      "AthleticCharacter:state(): AthleticCharacterState",
+      "AthleticCharacter:pose(action: string | AthleticPose, strength: number?): ()",
+      "AthleticCharacter:attach(side: number | string, target: number, localX: number?, localY: number?, localZ: number?): boolean",
+      "AthleticCharacter:impulse(x: number, y: number, z: number): ()",
+      "AthleticCharacter:disrupt(severity: number, side: number?, forward: number?): ()",
+      "AthleticCharacter:reset(x: number, y: number, z: number, yaw: number?): ()",
+      "AthleticCharacter:incapacitate(): ()",
+      "AthleticCharacter:remove(): boolean"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.2"
+  },
+  {
+    "dependencies": [],
+    "description": "Rapier 2D with independently filtered compound collider parts, filled polygons, and body-pair contact diagnostics.",
+    "id": "physics",
+    "interface": [
+      "world(gravity_x: number?, gravity_y: number?, fixed_dt: number?): World",
+      "World:add(body: BodyOptions | AuthoredBody): number",
+      "World:step(): ()",
+      "World:contacts(output: {Contact}?): {Contact}",
+      "World:pose(id: number): (number, number, number)",
+      "World:velocity(id: number): (number, number, number)",
+      "World:set_pose(id: number, x: number, y: number, angle: number?): ()",
+      "World:set_velocity(id: number, x: number, y: number, angular: number?): ()",
+      "World:set_target(id: number, x: number, y: number, angle: number?): ()",
+      "World:set_force(id: number, x: number, y: number): ()",
+      "World:impulse(id: number, x: number, y: number): ()",
+      "World:impulse_at(id: number, ix: number, iy: number, x: number, y: number): ()",
+      "World:touching(a: number, b: number): boolean",
+      "World:contact_impulse(a: number, b: number): number",
+      "World:pin(a: number, b: number, ax: number, ay: number, bx: number, by: number): number",
+      "World:spring(a: number, b: number, length: number, stiffness: number, damping: number, options: SpringOptions?): number",
+      "World:joint_points(id: number): (number?, number?, number?, number?)",
+      "World:remove_joint(id: number): boolean",
+      "World:remove(id: number): boolean"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "physics.authoring-2d@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.3"
+  },
+  {
+    "dependencies": [],
+    "description": "Rapier 3D with ordered bulk ray queries, independently filtered collider parts, convex hulls, full part orientation and body-pair contact diagnostics.",
+    "id": "physics-3d",
+    "interface": [
+      "world(gravity_x: number?, gravity_y: number?, gravity_z: number?, fixed_dt: number?): World",
+      "World:add(body: BodyOptions | AuthoredBody): number",
+      "World:step(): ()",
+      "World:remove(id: number): boolean",
+      "World:pose(id: number): (number, number, number, number, number, number, number)",
+      "World:velocity(id: number): (number, number, number, number, number, number)",
+      "World:set_pose(id: number, x: number, y: number, z: number, qx: number?, qy: number?, qz: number?, qw: number?): ()",
+      "World:set_target(id: number, x: number, y: number, z: number, qx: number?, qy: number?, qz: number?, qw: number?): ()",
+      "World:set_velocity(id: number, vx: number, vy: number, vz: number, wx: number?, wy: number?, wz: number?): ()",
+      "World:set_mode(id: number, mode: BodyMode): ()",
+      "World:set_sensor(id: number, sensor: boolean): ()",
+      "World:set_payload(id: number, mass: number, options: PayloadOptions?): ()",
+      "World:impulse(id: number, ix: number, iy: number, iz: number): ()",
+      "World:impulse_at(id: number, ix: number, iy: number, iz: number, x: number, y: number, z: number): ()",
+      "World:touching(a: number, b: number): boolean",
+      "World:contact_impulse(a: number, b: number): number",
+      "World:contacts(output: {Contact}?): {Contact}",
+      "World:scan(rays: buffer, output: buffer, count: number, exclude_id: number?): number",
+      "World:raycast(ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, max_distance: number, exclude_id: number?): RayHit?",
+      "World:move_character(id: number, dx: number, dy: number, dz: number, options: CharacterOptions?): (number, number, number, boolean, boolean)",
+      "World:pin(a: number, b: number, options: PinOptions?): number",
+      "World:hinge(a: number, b: number, options: AxisJointOptions): number",
+      "World:slider(a: number, b: number, options: AxisJointOptions): number",
+      "World:body_properties(id: number): BodyProperties",
+      "World:statistics(): WorldStatistics",
+      "World:joint_points(id: number): (number?, number?, number?, number?, number?, number?)",
+      "World:remove_joint(id: number): boolean"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "physics.authoring-3d@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.3"
+  },
+  {
+    "dependencies": [
+      "physics@0.3"
+    ],
+    "description": "Manage Rapier bodies and joints with logical tags. Capture plain-data motion and authored constraints to rebuild a scene after reload.",
+    "id": "physics-scene",
+    "interface": [
+      "new(options: SceneOptions?): Scene",
+      "add_body(scene: Scene, tag: string, options: BodyOptions, velocity: Velocity?): number",
+      "body(scene: Scene, tag: string): number?",
+      "remove_body(scene: Scene, tag: string): boolean",
+      "add_joint(scene: Scene, tag: string, definition: PinDefinition | SpringDefinition): number",
+      "joint(scene: Scene, tag: string): number?",
+      "remove_joint(scene: Scene, tag: string): boolean",
+      "capture(scene: Scene): Snapshot",
+      "restore(snapshot: Snapshot): Scene"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Android-only Companion sessions, private controllers, negotiated input and timed motion.",
+    "id": "pocket",
+    "interface": [
+      "open(options: VxlPocketOptions): (VxlPocketInkSession?, string?)",
+      "VxlPocketInkSession:info(): VxlPocketInfo",
+      "VxlPocketInkSession:qr(): {string}",
+      "VxlPocketInkSession:apk_qr(): {string}?",
+      "VxlPocketInkSession:players(): {VxlPocketPlayer}",
+      "VxlPocketInkSession:poll(): {VxlPocketInkEvent}",
+      "VxlPocketInkSession:diagnostics(): VxlPocketDiagnostics",
+      "VxlPocketInkSession:admission(accepting: boolean): (boolean, string?)",
+      "VxlPocketInkSession:view(player_id: number, view: VxlPocketInkView?): (boolean, string?, string?)",
+      "VxlPocketInkSession:public(view: VxlCompanionView?): (boolean, string?, string?)",
+      "VxlPocketInkSession:remove(player_id: number): (boolean, string?)",
+      "VxlPocketInkSession:microphone(player_id: number): VxlPocketMicrophone?",
+      "VxlPocketInkSession:ink_ack(player_id: number, surface: string, seq: number): (boolean, string?)",
+      "VxlPocketInkSession:ink_sync(player_id: number, surface: string, seq: number, ops: {VxlPocketInkOperation}, done: boolean): (boolean, string?)",
+      "VxlPocketInkSession:close(): ()"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "companion.session@1",
+      "companion.pocket@1",
+      "companion.ink@1",
+      "pocket.native@1"
+    ],
+    "runtime": "0.4",
+    "version": "1.0"
+  },
+  {
+    "dependencies": [
+      "spatial-assembly@0.1",
+      "character-pose@0.1",
+      "pose-snapshot@0.1",
+      "articulation@0.1",
+      "spatial-render@0.8"
+    ],
+    "description": "Author named assemblies and graph inputs, resolve world attachments, retain bounded history and memoize pure socket samples.",
+    "id": "pose-kit",
+    "interface": [
+      "study(spec: Study): Model",
+      "new(definition: NamedAssembly): RigTemplate",
+      "graph(count: number): Graph",
+      "layout(fields: {Field}): InputLayout",
+      "history(capacity: number): SocketHistory",
+      "cache(capacity: number): SocketCache",
+      "checkedClearance(report: Clearance, minimum: number): number"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Read committed assembly nodes, effective part poses and sparse skinned surface sockets in a bounded batch.",
+    "id": "pose-snapshot",
+    "interface": [
+      "read(actor: AssemblyActor, request: SnapshotRequest): ResolvedSnapshot"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "pose.snapshot@1"
+    ],
+    "native_requires": [
+      "spatial.assembly@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Versioned save codecs, campaign prerequisites, ordered checkpoints, compact collectible flags and timed charges.",
+    "id": "progress",
+    "interface": [
+      "read(defaults: T, codec: {decode: (string) -> (T?, string?)}): (T, string?)",
+      "write(data: any, codec: {encode: (any) -> (string?, string?)}): (boolean, string?)",
+      "json(schema: number, migrate: ((data: any, schema: number) -> (any, string?))?): Codec",
+      "unlocked(cleared: {[any]: boolean}, requires: (string | number | {string | number})?): boolean",
+      "checkpoint(checkpoints: {[any]: number}, stage: string | number, ordinal: number): boolean",
+      "has(mask: number, index: number): boolean",
+      "collect(mask: number, index: number): (number, boolean)",
+      "count(mask: number): number",
+      "charge(value: number, active: boolean, dt: number, seconds: number, decay: number): (number, boolean)"
+    ],
+    "kind": "luau",
+    "runtime": "0.2",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [
+      "beatmap@0.1"
+    ],
+    "description": "Generate playable choreography from a music analysis for any lane vocabulary, with physical transition costs, phrase reuse and sustained sequences.",
+    "id": "rhythm-chart",
+    "interface": [
+      "generate(analysis: MusicAnalysis, options: ChartOptions): ChartResult",
+      "encode(result: ChartResult): string",
+      "decode(text: string, lanes: number, duration: number, holdLane: number?, period: number): (ChartResult?, string?)"
+    ],
+    "kind": "luau",
+    "runtime": "0.3",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Sample-clocked audio transport with timestamped player actions, host-timestamp mapping and local music-library playback for rhythm games and chart tools.",
+    "id": "rhythm-timing",
+    "interface": [
+      "available(): boolean",
+      "now(): number",
+      "play(asset: string, start: number?, gain: number?, paused: boolean?): number",
+      "position(handle: number): (number?, string?, number?, string?)",
+      "position_at(handle: number, time: number): number?",
+      "pause(handle: number): boolean",
+      "resume(handle: number): boolean",
+      "seek(handle: number, seconds: number): boolean",
+      "stop(handle: number): boolean",
+      "presses(handle: number?): {Press}"
+    ],
+    "kind": "native",
+    "runtime": "0.3",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Layered vector character rigs with keyframe sampling, pose blending, two-bone inverse kinematics, attachment queries, and bind-to-pose maps for continuous deformation.",
+    "id": "rig",
+    "interface": [
+      "new(joints: {Joint}, layers: {Layer}): Model",
+      "pose(model: Model): Pose",
+      "clip(model: Model, frames: {Keyframe}, looping: boolean?): Clip",
+      "sample(clip: Clip, time: number, out: Pose?): Pose",
+      "draw(model: Model, pose: Pose, x: number, y: number, facing: number?, scale: number?, context: any?): ()",
+      "point(model: Model, pose: Pose, joint: string, x: number, y: number, facing: number?, scale: number?, local_x: number?, local_y: number?): (number, number)",
+      "blend(model: Model, from: Pose, to: Pose, weight: number, out: Pose?, options: BlendOptions?): Pose",
+      "solve_two_bone(dx: number, dy: number, first_length: number, second_length: number, options: TwoBoneOptions?): (number, number, number)",
+      "skin_transforms(model: Model, pose: Pose, out: {Affine}?): {Affine}"
+    ],
+    "kind": "luau",
+    "runtime": "0.2",
+    "version": "0.2"
+  },
+  {
+    "dependencies": [],
+    "description": "Opt-in player-hosted seat transport with discovery and a local phrase inbox.",
+    "id": "session-link",
+    "interface": [
+      "step(): (string, number, number, {Packet}, string?)",
+      "send(seat: number, data: string): boolean"
+    ],
+    "kind": "native",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Sparse uniform grid for points, bounds and local world queries.",
+    "id": "spatial",
+    "interface": [
+      "new(cell_size: number): Grid",
+      "clear(grid: Grid): ()",
+      "insert(grid: Grid, x: number, y: number, width: number, height: number, value: any): ()",
+      "query(grid: Grid, left: number, top: number, right: number, bottom: number, out: {any}?): {any}"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.2"
+  },
+  {
+    "dependencies": [],
+    "description": "Share articulated geometry and material topology; commit a rigid hierarchy and skin palettes once for any number of cameras.",
+    "id": "spatial-assembly",
+    "interface": [
+      "new(definition: AssemblyDefinition): AssemblyTemplate",
+      "AssemblyTemplate:instance(measure: boolean?): AssemblyActor",
+      "AssemblyActor:prepare(root: SpatialModel?, locals: {[number]: SpatialModel}?, skins: {[number]: DualPalette | {Matrix}}?, materials: {[number]: AssemblyMaterial}?): ()",
+      "AssemblyActor:draw(): number",
+      "AssemblyActor:stats(): AssemblyStats"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "spatial.assembly@1"
+    ],
+    "native_requires": [
+      "spatial.draw@1",
+      "spatial.mesh@1",
+      "spatial.quality@1",
+      "spatial.view@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [
+      "spatial-render@0.8",
+      "spatial-material@0.4"
+    ],
+    "description": "Indexed parametric surfaces, lofts, turned profiles and transported sweeps with detail sampling, fixed landmarks, skin data and resumable construction.",
+    "id": "spatial-builder",
+    "interface": [
+      "new(options: BuilderOptions?): Builder",
+      "curve(segments: number, point: (number) -> (number, number, number)): {Vec3}",
+      "bezier(a: Vec3, b: Vec3, c: Vec3, d: Vec3, segments: number?): {Vec3}",
+      "power(value: number, exponent: number): number",
+      "mix(a: string, b: string, t: number): string",
+      "weight(builder: Builder, t: number, segments: number)",
+      "builder:v(x: number, y: number, z: number, color: string, u: number?, v: number?): number",
+      "builder:tri(a: number, b: number, c: number)",
+      "builder:face(color: string, ...: Point)",
+      "builder:grid(cols: number, rows: number, point: SurfaceFn, wrapU: boolean?, wrapV: boolean?, sampling: Sampling?)",
+      "builder:loft(cols: number, sections: {Section}, point: LoftFn, wrapU: boolean?, sampling: Sampling?)",
+      "builder:sweep(cols: number, path: {Vec3}, section: SweepFn, guide: Vec3?, sampling: Sampling?)",
+      "builder:pipe(color: string, path: {Vec3}, radius: number | (number) -> number, cols: number?)",
+      "builder:turn(color: string, center: Vec3, axis: Vec3, profile: {Section}, cols: number?)",
+      "builder:oval(color: string, x: number, y: number, z: number, rx: number, ry: number, rz: number, cols: number?, power: number?)",
+      "builder:disc(color: string, center: Vec3, axis: Vec3, radius: number, height: number, cols: number?)",
+      "builder:ring(color: string, center: Vec3, axis: Vec3, radius: number, thickness: number, cols: number?, rows: number?)",
+      "builder:rod(color: string, p: Vec3, q: Vec3, radius: number, cols: number?, endRadius: number?)",
+      "builder:correct(x: number, y: number, z: number)",
+      "builder:finish(surface: Finish?, flat: boolean?): (Drawable, number, number)"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [
+      "spatial-render@0.8"
+    ],
+    "description": "Build static and rigid-bone retained models with painted surfaces for spatial-render@0.8.",
+    "id": "spatial-character",
+    "interface": [
+      "builder(): Builder",
+      "builder:box(bone: number, x: number, y: number, z: number, w: number, h: number, d: number, colors: string | BoxColors, bevel: number?)",
+      "builder:polygon(bone: number, color: string, points: {number})",
+      "builder:surface(bone: number, origin: Vec3, right: Vec3, up: Vec3): Surface",
+      "builder:mesh(unskinned: boolean?): Mesh",
+      "surface:polygon(color: string, points: {number}, depth: number?)",
+      "surface:ellipse(color: string, x: number, y: number, rx: number, ry: number, depth: number?, sides: number?)",
+      "surface:stroke(color: string, points: {number}, width: number, depth: number?)",
+      "rig(joints: {Joint}): Rig",
+      "rig:palette(pose: {JointPose}, out: {Matrix}?): {Matrix}"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.2"
+  },
+  {
+    "dependencies": [],
+    "description": "Profile solids, implicit surfaces, prepared UVs, mesh diagnostics and posed clearance.",
+    "id": "spatial-construction",
+    "interface": [
+      "extrude(options: Profile): MeshData",
+      "inset(contours: {{number}}, width: number): {{number}}",
+      "field(options: Field): MeshData",
+      "mesh(data: MeshData): Mesh",
+      "mapping(mesh: Mesh): {number}",
+      "inspect(mesh: MeshData | Mesh | SurfaceSheet, options: Inspection?): Report",
+      "clearance(a: Geometry, b: Geometry, options: Clearance?): DistanceReport"
+    ],
+    "kind": "native",
+    "native_requires": [
+      "spatial.draw@1",
+      "spatial.mesh@1",
+      "spatial.view@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [
+      "deform@0.1",
+      "spatial-render@0.8"
+    ],
+    "description": "Compile connected Deform contours into resident weighted vector surfaces and turn 2D bind-to-pose transforms into GPU palettes.",
+    "id": "spatial-deform",
+    "interface": [
+      "mesh(contour: Contour, options: {indices: {number}?, colors: {string}?, correction_knots: {number}?}?): Mesh",
+      "matrix(a: number, b: number, c: number, d: number, tx: number, ty: number, depth: number?, out: Matrix?): Matrix",
+      "palette(bones: {Affine}, out: {Matrix}?): {Matrix}"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Animated optical density and screen-composited fibre layers on spatial meshes.",
+    "id": "spatial-fibre",
+    "interface": [
+      "draw(mesh: Mesh, model: Matrix | SpatialTransform?, settings: FibreOptions?): ()"
+    ],
+    "kind": "native",
+    "native_requires": [
+      "spatial.draw@1",
+      "spatial.mesh@1",
+      "spatial.view@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Per-view planar reflection captures with rough, wet and glass surface response.",
+    "id": "spatial-film",
+    "interface": [
+      "setup(settings: FilmView): ()",
+      "source(mesh: Mesh, model: Matrix | SpatialTransform?, settings: DrawOptions?): ()",
+      "draw(sheet: Sheet, model: Matrix | SpatialTransform?, settings: FilmOptions): ()"
+    ],
+    "kind": "native",
+    "native_requires": [
+      "spatial.draw@1",
+      "spatial.mesh@1",
+      "spatial.view@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Track an evolving group of targets and fit its XY bounds in a pitched perspective camera.",
+    "id": "spatial-framing",
+    "interface": [
+      "track(state: Tracking?, bounds: PlaneBounds, dt: number, settings: Response?): Tracking",
+      "distance(bounds: PlaneBounds, x: number, y: number, focal: number, half_width: number, half_height: number, pitch: number): number"
+    ],
+    "kind": "luau",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Turbulent absorbing films on bare spatial meshes.",
+    "id": "spatial-ink",
+    "interface": [
+      "draw(mesh: Mesh, model: Matrix | SpatialTransform?, settings: FibreOptions?): ()"
+    ],
+    "kind": "native",
+    "native_requires": [
+      "spatial.draw@1",
+      "spatial.mesh@1",
+      "spatial.view@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Editable layered materials with vector artwork, procedural masks, projected relief patches, filtered normals, roughness and emission on UV-mapped spatial meshes.",
+    "id": "spatial-material",
+    "interface": [
+      "sheet(width: number, height: number, rgba: buffer, mip_filter: string?): SurfaceSheet",
+      "prepared_sheet(label: string, revision: number, parameters: string, inputs: {string}, build: () -> SurfaceSheet): SurfaceSheet",
+      "draw(sheet: SurfaceSheet, model: Matrix | SpatialTransform?, settings: MaterialOptions?): ()",
+      "bake(recipe: LayeredMaterialRecipe | string, relief_patch: SpatialMesh | SurfaceSheet?): LayeredMaterial",
+      "bind(mesh: SpatialMesh | SurfaceSheet?, finish: LayeredMaterial | SurfaceSheet, uv: {number}?): SurfaceSheet",
+      "stats(): LayeredMaterialStats"
+    ],
+    "kind": "native",
+    "native_requires": [
+      "spatial.draw@1",
+      "spatial.mesh@1",
+      "spatial.quality@1",
+      "spatial.view@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.4"
+  },
+  {
+    "dependencies": [],
+    "description": "Per-view geometric contact, diffuse bounce, local light shafts, microfacet finishes, selective hardware ray queries, offscreen reflection, layer traversal and dielectric absorption with raster fallback.",
+    "id": "spatial-optics",
+    "interface": [
+      "bounce(source: IrradianceGrid, geometry: Occluders, amount: number): IrradianceGrid",
+      "setup(settings: OpticalView): ()",
+      "draw(surface: Mesh | Sheet, model: Matrix | SpatialTransform?, settings: OpticalFinish): ()"
+    ],
+    "kind": "native",
+    "native_requires": [
+      "spatial.draw@1",
+      "spatial.mesh@1",
+      "spatial.view@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Centripetal splines with distance-based sampling, 3D tangents, and bounded projection for rails, camera tracks, and spatial routes.",
+    "id": "spatial-path",
+    "interface": [
+      "new(points: {{number}}, resolution: number?): Path",
+      "sample(path: Path, distance: number): (number, number, number, number, number, number)",
+      "project(path: Path, x: number, y: number, z: number, start_distance: number?, end_distance: number?): (number, number)"
+    ],
+    "kind": "luau",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Select ordered assembly placements and report target visibility through authored opaque rectangles for upright perspective cameras.",
+    "id": "spatial-placements",
+    "interface": [
+      "new(items: {Placement}, targets: {PlacementBounds}?, walls: {PlacementSpan}?): Placements",
+      "Placements:moving(spans: {PlacementSpan}): ()",
+      "Placements:draw(camera: PlacementCamera): (PlacementCounts, {boolean})"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "spatial.placements@1"
+    ],
+    "native_requires": [
+      "spatial.assembly@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Budgeted geometry prewarming, adaptive prepared geometry, reusable multi-view packet snapshots, camera-specific detail, batched rendering, coherent sky and persistent shadows.",
+    "id": "spatial-render",
+    "interface": [
+      "mesh(vertices: {number}, indices: {number}?, colors: {string}?, skin: Skin?): Mesh",
+      "prepared_mesh(label: string, revision: number, parameters: string, inputs: {string}, build: () -> Mesh): (Mesh, number, number)",
+      "prepared_mesh_read(label: string, revision: number, parameters: string, inputs: {string}): (Mesh?, number?, number?)",
+      "prepared_mesh_store(label: string, revision: number, parameters: string, inputs: {string}, mesh: Mesh): (Mesh, number, number)",
+      "Mesh:replace(vertices: {number}, indices: {number}?, colors: {string}?, skin: Skin?): ()",
+      "Mesh:geometry(): ({number}, {number})",
+      "view(x: number, y: number, width: number, height: number, camera: SpatialLocalVisibilityCamera, draw: (SpatialView) -> ()): ()",
+      "describe_view(x: number, y: number, width: number, height: number, camera: SpatialLocalVisibilityCamera, clip: Viewport?): SpatialView",
+      "SpatialView:project(x: number, y: number, z: number): (number?, number?, number?, boolean)",
+      "SpatialView:ray(x: number, y: number): (number?, number?, number?, number?, number?, number?)",
+      "draw(geometry: Mesh | SurfaceSheet, model: Matrix | SpatialTransform?, settings: InstanceOptions?): ()",
+      "packet(rows: {{any}}): SpatialPacket",
+      "prime(geometry: Mesh | SurfaceSheet, level: number?): ()",
+      "capture_packet(reuse: SpatialPacket?): SpatialPacket",
+      "draw_packet(packet: SpatialPacket): ()",
+      "dual_palette(poses: {{number}}): DualPalette",
+      "transform(options: SpatialTransform): Matrix",
+      "transform_2d(): (number, number, number, number, number, number)",
+      "occluders(boxes: {SpatialOccluder}): SpatialOccluders",
+      "probes(grid: IrradianceOptions): IrradianceGrid"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "spatial.mesh@1",
+      "spatial.view@1",
+      "spatial.draw@1",
+      "spatial.quality@1",
+      "spatial.projection@1",
+      "spatial.lighting-profile@1",
+      "spatial.shadow-atlas@1",
+      "spatial.local-visibility@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.8"
+  },
+  {
+    "dependencies": [],
+    "description": "Prepared rigid regions, sparse edits, hierarchical queries, camera-dependent detail and mutable overlays.",
+    "id": "spatial-scene",
+    "interface": [
+      "Scene:retain_full_view(enable: boolean): ()",
+      "Scene:prime(): number",
+      "Scene:prepare(): Region",
+      "Region:size(): (number, number)",
+      "Scene:attach(region: Region, x: number, y: number, z: number, options: RegionOptions?): number",
+      "Scene:detach(id: number): boolean",
+      "Scene:move_region(id: number, x: number, y: number, z: number): ()",
+      "Scene:mask(id: number, row: number, hidden: boolean): ()",
+      "Scene:query_regions(x: number, z: number, radius: number): {number}",
+      "Scene:statistics(): SceneRegionStats",
+      "new(cell_size: number?): Scene",
+      "submit(geometry: Mesh | SurfaceSheet, instances: buffer, rows: number?): number",
+      "Scene:add(geometry: Mesh | SurfaceSheet | {DetailLevel}, model: Matrix | SpatialTransform?, settings: SceneOptions?): number",
+      "Scene:remove(id: number): boolean",
+      "Scene:set_geometry(id: number, geometry: Mesh | SurfaceSheet | {DetailLevel}): ()",
+      "Scene:set_material(id: number, settings: MaterialOptions?): ()",
+      "Scene:set_visible(id: number, visible: boolean): ()",
+      "Scene:set_transform(id: number, model: Matrix | SpatialTransform): ()",
+      "Scene:update(transforms: buffer, rows: number?): ()",
+      "Scene:query(x: number, z: number, radius: number, out: {number}?): {number}",
+      "Scene:draw(settings: SceneDrawOptions?): number",
+      "Scene:lod_counts(out: {number}?): {number}"
+    ],
+    "kind": "native",
+    "native_requires": [
+      "spatial.draw@1",
+      "spatial.mesh@1",
+      "spatial.view@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.5"
+  },
+  {
+    "dependencies": [
+      "spatial-builder@0.1"
+    ],
+    "description": "Extend spatial-builder with pole fans, named regions, landmarks, UV seams, arc-length rails, matched lofts and adaptive Coons patches.",
+    "id": "spatial-surface",
+    "interface": [
+      "new(options: BuilderOptions?): SurfaceBuilder",
+      "segments(radius: number, tolerance: number): number",
+      "adaptive(point: (number) -> (number, number, number), options: CurveOptions): ({Vec3}, CurveReport)",
+      "builder:beginRegion(name: string)",
+      "builder:endRegion()",
+      "builder:anchor(name: string, index: number)",
+      "builder:boundary(name: string, indices: {number}, kind: string?)",
+      "builder:split(index: number, u: number, v: number): number",
+      "builder:shade(): {number}",
+      "builder:fan(hub: number, ring: {number}, reverse: boolean?)",
+      "builder:rail(cols: number, path: {Vec3}, section: SweepFn, options: RailOptions?): RailReport",
+      "builder:matched(sections: {Ring}, color: Paint, options: LoftOptions?): GridReport",
+      "builder:patch(edges: PatchEdges, color: Paint, options: PatchOptions): PatchReport"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [
+      "spatial-material@0.4"
+    ],
+    "description": "Combine reusable relief finishes with independently mapped local weathering.",
+    "id": "spatial-variation",
+    "interface": [
+      "bind(base: SurfaceSheet, variation: LayeredMaterial, baseMap: {number}?, variationMap: {number}?, mode: string?): SurfaceSheet"
+    ],
+    "kind": "native",
+    "native_requires": [
+      "spatial.draw@1",
+      "spatial.mesh@1",
+      "spatial.quality@1",
+      "spatial.view@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [
+      "physics@0.3",
+      "physics-3d@0.3",
+      "spatial-render@0.8",
+      "character-emotion@0.2"
+    ],
+    "description": "Runs Studio scenes, plane composition, project-scoped blueprints, native physics and character behaviour.",
+    "id": "studio-gameplay",
+    "interface": [
+      "start(document: StudioDocument, scripts: {[string]: StudioScript}?, options: StudioOptions?): StudioGame"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.4"
+  },
+  {
+    "dependencies": [
+      "kinematic@0.1"
+    ],
+    "description": "Move centered top-down bodies with wall sliding and cast segments against static rectangular solids.",
+    "id": "topdown",
+    "interface": [
+      "move(x: number, y: number, dx: number, dy: number, half_width: number, half_height: number, solids: {Solid}): (number, number, Solid?, Solid?)",
+      "cast(x: number, y: number, dx: number, dy: number, solids: {Solid}, padding: number?): (number, Solid?)"
+    ],
+    "kind": "luau",
+    "runtime": "0.2",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Retain ordered local-space SVG fills, gradient fills and strokes for repeated vector drawing.",
+    "id": "vector-assembly",
+    "interface": [
+      "compile(ops: {VxlVectorOperation}): VxlVectorAssembly",
+      "prepared_assembly(label: string, revision: number, parameters: string, inputs: {string}, build: () -> VxlVectorAssembly): VxlVectorAssembly",
+      "VxlVectorAssembly:draw(): ()"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "vector.assembly@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Asynchronous cropped colour captures from the current game canvas for in-game records.",
+    "id": "view-capture",
+    "interface": [
+      "request(id: number, x: number, y: number, width: number, height: number): boolean",
+      "poll(): (number?, string?)",
+      "rgba(frame: string): buffer"
+    ],
+    "kind": "native",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Sample deterministic visual sequences, trails, beams, lights and bounded particles into reusable frames for canvas and spatial views.",
+    "id": "visual-effects",
+    "interface": [
+      "define(layers: {EffectLayer}): EffectDefinition",
+      "frame(budget: EffectBudget?): EffectFrame",
+      "pool(options: ParticleOptions?): ParticlePool",
+      "geometry(spatial: Spatial): EffectGeometry",
+      "random(seed: number, index: number, channel: number?): number",
+      "frame:reset(): ()",
+      "frame:sample(definition: EffectDefinition, age: number, context: EffectContext?): ()",
+      "frame:mesh(geometry: Mesh, model: Matrix, color: string, alpha: number, style: EffectStyle?): boolean",
+      "frame:trail(points: {Point | false}, width: number, color: string, alpha: number?): ()",
+      "frame:echo(geometry: Mesh, models: {Matrix | false}, color: string, alpha: number, style: EffectStyle?): ()",
+      "frame:light(point: Point, color: string, intensity: number, range: number): boolean",
+      "frame:each(visit: (EffectMark) -> ()): ()",
+      "frame:draw2d(view: EffectView?): (number, number, number)",
+      "frame:draw3d(spatial: Spatial, geometry: EffectGeometry?, camera: EffectView?): (number, number, number)",
+      "pool:spawn(particle: Particle): boolean",
+      "pool:step(ticks: number): ()",
+      "pool:sample(frame: EffectFrame, fraction: number?): ()",
+      "pool:snapshot(): ParticleSnapshot",
+      "pool:restore(snapshot: ParticleSnapshot): ()"
+    ],
+    "kind": "luau",
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Editable sparse terrain and rolling survey pages, angular shapes, exact surface queries, greedy section meshing and revisioned deltas.",
+    "id": "voxel-world",
+    "interface": [
+      "new(options: VoxelOptions): VoxelWorld",
+      "batch(parts: {{mesh: SpatialMesh, x: number, y: number, z: number}}): {SpatialMesh}",
+      "VoxelWorld:heightmap(x: number,z: number,nx: number,nz: number,data: buffer): number",
+      "VoxelWorld:seal(): ()",
+      "VoxelWorld:fill(x: number,y: number,z: number,nx: number,ny: number,nz: number,m: number,shape: number?): (number,number)",
+      "VoxelWorld:edit(rows: {{number}}): (number,number)",
+      "VoxelWorld:get(x: number,y: number,z: number): (number,number)",
+      "VoxelWorld:ground(x: number,z: number,ceiling: number?): (number?,number)",
+      "VoxelWorld:floor(x: number,y: number,z: number,fx: number,fz: number): number",
+      "VoxelWorld:shape(id: number): VoxelShape",
+      "VoxelWorld:material(id: number): VoxelMaterial",
+      "VoxelWorld:contact(x: number,y: number,z: number,dir: number): number",
+      "VoxelWorld:opening(x: number,y: number,z: number,dir: number,level: number?): number",
+      "VoxelWorld:free_volume(x: number,y: number,z: number,level: number): number",
+      "VoxelWorld:pump(maximum: number?,wait: boolean?): ({VoxelSection},number)",
+      "VoxelWorld:focus(x: number,z: number,radius: number): number",
+      "VoxelWorld:resident(x: number,z: number): boolean",
+      "VoxelWorld:close(): ()",
+      "VoxelWorld:ray(x: number,y: number,z: number,dx: number,dy: number,dz: number,length: number): VoxelHit?",
+      "VoxelWorld:move(x: number,y: number,z: number,dx: number,dy: number,dz: number,radius: number,height: number,step: number): (number,number,number,boolean)",
+      "VoxelWorld:save(): string",
+      "VoxelWorld:load(checkpoint: string): number",
+      "VoxelWorld:stats(): {[string]: number}"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "voxel.world@1"
+    ],
+    "native_requires": [
+      "spatial.draw@1",
+      "spatial.mesh@1",
+      "spatial.view@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Finite watershed survey, settlement studies, atlas plates and bounded ground materialisation.",
+    "id": "world-geography",
+    "interface": [
+      "open(options: SurveyConfig): Survey",
+      "Survey:ready(wait: boolean?): boolean",
+      "Survey:revise(options: SurveyConfig): ()",
+      "Survey:swap(): boolean",
+      "Survey:catalog(): SurveyCatalog",
+      "Survey:plate(layer: number, reuse: buffer?): buffer",
+      "Survey:cell(x: number, z: number): SurveyPoint",
+      "Survey:terrain(options: VoxelOptions): VoxelWorld",
+      "Survey:horizon(x: number, z: number, radius: number): boolean",
+      "Survey:sky(wait: boolean?): {VoxelPart}?"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "world.geography@1"
+    ],
+    "native_requires": [
+      "voxel.world@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Conservative free-surface volumes, signed reach flows, gated apertures, terrain-derived spill paths and loaded hydraulic shafts.",
+    "id": "world-hydraulics",
+    "interface": [
+      "new(): HydraulicNetwork",
+      "HydraulicNetwork:basin(bed: number, area: number, volume: number?): number",
+      "HydraulicNetwork:link(a: number, b: number, sill: number, width: number, length: number?, opening: number?, oneway: boolean?): number",
+      "HydraulicNetwork:shape(id: number, bed: number, area: number): ()",
+      "HydraulicNetwork:aperture(link: number, sill: number, width: number): ()",
+      "HydraulicNetwork:gate(link: number, fraction: number): ()",
+      "HydraulicNetwork:source(id: number, rate: number): ()",
+      "HydraulicNetwork:patch(world: any, x0: number, z0: number, nx: number, nz: number, minY: number, maxY: number): (number, number)",
+      "HydraulicNetwork:refresh(world: any): ()",
+      "HydraulicNetwork:step(dt: number): ()",
+      "HydraulicNetwork:bed(id: number): number",
+      "HydraulicNetwork:level(id: number): number",
+      "HydraulicNetwork:volume(id: number): number",
+      "HydraulicNetwork:flow(link: number): number",
+      "HydraulicNetwork:fields(): (buffer, buffer)",
+      "HydraulicNetwork:wheel(link: number, tailwater: number, efficiency: number, radius: number, inertia: number, loadNm: number): number",
+      "HydraulicNetwork:load(wheel: number, loadNm: number): ()",
+      "HydraulicNetwork:shaft(wheel: number): HydraulicShaft",
+      "HydraulicNetwork:stats(): HydraulicStats",
+      "HydraulicNetwork:snapshot(): string",
+      "HydraulicNetwork:restore(data: string): ()"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "world.hydraulics@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  },
+  {
+    "dependencies": [],
+    "description": "Compressed regional assets, predictive observer windows, scheduled activation, simulation relevance, alarms, local coordinates and sparse journal transactions.",
+    "id": "world-stream",
+    "interface": [
+      "open(): WorldStream",
+      "relative(cell: number, offset: number, origin: number, cellSize: number): number",
+      "normalize(cell: number, offset: number, cellSize: number): (number, number)",
+      "window(columns: number, rows: number, observers: {WorldObserver}): RegionPlan",
+      "WorldStream:plan(regions: RegionPlan, deadline: number?): ()",
+      "WorldStream:restore_clock(tick: number): ()",
+      "WorldStream:track(id: number, region: number?, interval: number?, urgent: boolean?): ()",
+      "WorldStream:wake(id: number, tick: number?): ()",
+      "WorldStream:members(region: number): {number}",
+      "WorldStream:advance(): ({WorldUpdate}, RegionTransition?)",
+      "WorldStream:mesh(region: number, slot: number): Mesh",
+      "WorldStream:finish(region: number, slot: number): LayeredMaterial",
+      "WorldStream:patch(rows: {WorldEdit}): ()",
+      "WorldStream:try_checkpoint(): boolean",
+      "WorldStream:ready(): boolean",
+      "WorldStream:cancel(): ()",
+      "WorldStream:commit(): RegionTransition",
+      "WorldStream:regions(set: string): {number}",
+      "WorldStream:page(id: number, slot: number?): buffer",
+      "WorldStream:stats(): RegionStats",
+      "WorldStream:read(id: number, key: string): string?",
+      "WorldStream:edit(id: number, key: string, value: string?): ()",
+      "WorldStream:transfer(from: number, to: number, key: string, value: string, sourceMarker: string?): ()",
+      "WorldStream:changes(id: number): {[string]: string}",
+      "WorldStream:checkpoint(): ()",
+      "WorldStream:flush(): ()"
+    ],
+    "kind": "native",
+    "native_provides": [
+      "world.regions@1"
+    ],
+    "runtime": "0.4",
+    "version": "0.1"
+  }
+]

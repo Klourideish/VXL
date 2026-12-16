@@ -1,0 +1,13 @@
+id = "geometry"
+version = "0.1"
+kind = "native"
+description = "Flatten closed SVG curves to gameplay contours. Cut, merge and inspect polygons using Clipper2. A Polygon is a flat sequence of alternating x and y coordinates. Boolean operations use even-odd filling."
+interface = [
+    "flatten(svg: string, tolerance: number?): Polygon[]",
+    "boolean(operation: 'union' | 'difference' | 'intersection' | 'xor', subject: Polygon[], clip: Polygon[]): Polygon[]",
+    "to_svg(paths: Polygon[]): string",
+    "contains(paths: Polygon[], x: number, y: number): boolean",
+    "signed_area(paths: Polygon[]): number",
+    "bounds(paths: Polygon[]): { x: number, y: number, width: number, height: number }?",
+]
+dependencies = []

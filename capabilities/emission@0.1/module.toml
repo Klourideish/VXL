@@ -1,0 +1,13 @@
+id = "emission"
+version = "0.1"
+runtime = "0.2"
+kind = "luau"
+description = "Deterministic fans and radial volleys, timed spawn schedules, and reusable ballistic particles. Games supply collision rules, visuals and random sources."
+dependencies = []
+interface = [
+    "fan(center: number, count: number, spacing: number, spawn: (angle: number, index: number) -> ()): ()",
+    "ring(phase: number, count: number, spawn: (angle: number, index: number) -> ()): ()",
+    "due(events: {T}, cursor: number, elapsed: number, time: (event: T) -> number, spawn: (event: T) -> (), limit: number?): number",
+    "burst(particles: {P}, x: number, y: number, count: number, style: Burst, random: () -> number, style_particle: ((Particle) -> P)?): number",
+    "advance(particles: {Particle}, dt: number, retention: number?): ()",
+]

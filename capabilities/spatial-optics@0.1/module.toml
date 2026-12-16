@@ -1,0 +1,8 @@
+id = "spatial-optics"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+description = "Per-view geometric contact, diffuse bounce, local light shafts, microfacet finishes, selective hardware ray queries, offscreen reflection, layer traversal and dielectric absorption with raster fallback."
+dependencies = []
+native_requires = ["spatial.mesh@1", "spatial.view@1", "spatial.draw@1"]
+interface = ["bounce(source: IrradianceGrid, geometry: Occluders, amount: number): IrradianceGrid","setup(settings: OpticalView): ()","draw(surface: Mesh | Sheet, model: Matrix | SpatialTransform?, settings: OpticalFinish): ()"]

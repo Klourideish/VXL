@@ -1,0 +1,28 @@
+id = "spatial-builder"
+version = "0.1"
+runtime = "0.4"
+kind = "luau"
+description = "Indexed parametric surfaces, lofts, turned profiles and transported sweeps with detail sampling, fixed landmarks, skin data and resumable construction."
+dependencies = ["spatial-render@0.8", "spatial-material@0.4"]
+interface = [
+    "new(options: BuilderOptions?): Builder",
+    "curve(segments: number, point: (number) -> (number, number, number)): {Vec3}",
+    "bezier(a: Vec3, b: Vec3, c: Vec3, d: Vec3, segments: number?): {Vec3}",
+    "power(value: number, exponent: number): number",
+    "mix(a: string, b: string, t: number): string",
+    "weight(builder: Builder, t: number, segments: number)",
+    "builder:v(x: number, y: number, z: number, color: string, u: number?, v: number?): number",
+    "builder:tri(a: number, b: number, c: number)",
+    "builder:face(color: string, ...: Point)",
+    "builder:grid(cols: number, rows: number, point: SurfaceFn, wrapU: boolean?, wrapV: boolean?, sampling: Sampling?)",
+    "builder:loft(cols: number, sections: {Section}, point: LoftFn, wrapU: boolean?, sampling: Sampling?)",
+    "builder:sweep(cols: number, path: {Vec3}, section: SweepFn, guide: Vec3?, sampling: Sampling?)",
+    "builder:pipe(color: string, path: {Vec3}, radius: number | (number) -> number, cols: number?)",
+    "builder:turn(color: string, center: Vec3, axis: Vec3, profile: {Section}, cols: number?)",
+    "builder:oval(color: string, x: number, y: number, z: number, rx: number, ry: number, rz: number, cols: number?, power: number?)",
+    "builder:disc(color: string, center: Vec3, axis: Vec3, radius: number, height: number, cols: number?)",
+    "builder:ring(color: string, center: Vec3, axis: Vec3, radius: number, thickness: number, cols: number?, rows: number?)",
+    "builder:rod(color: string, p: Vec3, q: Vec3, radius: number, cols: number?, endRadius: number?)",
+    "builder:correct(x: number, y: number, z: number)",
+    "builder:finish(surface: Finish?, flat: boolean?): (Drawable, number, number)",
+]

@@ -1,0 +1,37 @@
+id = "physics-3d"
+version = "0.3"
+runtime = "0.4"
+kind = "native"
+native_provides = ["physics.authoring-3d@1"]
+description = "Rapier 3D with ordered bulk ray queries, independently filtered collider parts, convex hulls, full part orientation and body-pair contact diagnostics."
+interface = [
+    "world(gravity_x: number?, gravity_y: number?, gravity_z: number?, fixed_dt: number?): World",
+    "World:add(body: BodyOptions | AuthoredBody): number",
+    "World:step(): ()",
+    "World:remove(id: number): boolean",
+    "World:pose(id: number): (number, number, number, number, number, number, number)",
+    "World:velocity(id: number): (number, number, number, number, number, number)",
+    "World:set_pose(id: number, x: number, y: number, z: number, qx: number?, qy: number?, qz: number?, qw: number?): ()",
+    "World:set_target(id: number, x: number, y: number, z: number, qx: number?, qy: number?, qz: number?, qw: number?): ()",
+    "World:set_velocity(id: number, vx: number, vy: number, vz: number, wx: number?, wy: number?, wz: number?): ()",
+    "World:set_mode(id: number, mode: BodyMode): ()",
+    "World:set_sensor(id: number, sensor: boolean): ()",
+    "World:set_payload(id: number, mass: number, options: PayloadOptions?): ()",
+    "World:impulse(id: number, ix: number, iy: number, iz: number): ()",
+    "World:impulse_at(id: number, ix: number, iy: number, iz: number, x: number, y: number, z: number): ()",
+    "World:touching(a: number, b: number): boolean",
+    "World:contact_impulse(a: number, b: number): number",
+    "World:contacts(output: {Contact}?): {Contact}",
+    "World:scan(rays: buffer, output: buffer, count: number, exclude_id: number?): number",
+    "World:raycast(ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, max_distance: number, exclude_id: number?): RayHit?",
+    "World:move_character(id: number, dx: number, dy: number, dz: number, options: CharacterOptions?): (number, number, number, boolean, boolean)",
+    "World:pin(a: number, b: number, options: PinOptions?): number",
+    "World:hinge(a: number, b: number, options: AxisJointOptions): number",
+    "World:slider(a: number, b: number, options: AxisJointOptions): number",
+    "World:body_properties(id: number): BodyProperties",
+    "World:statistics(): WorldStatistics",
+    "World:joint_points(id: number): (number?, number?, number?, number?, number?, number?)",
+    "World:remove_joint(id: number): boolean",
+]
+dependencies = []
+

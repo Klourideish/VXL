@@ -1,0 +1,16 @@
+id = "kitbag"
+version = "0.1"
+kind = "luau"
+runtime = "0.2"
+description = "Capacity-limited persistent item stacks of one, unique ownership and independent slot-based loadouts."
+dependencies = []
+interface = [
+    "new(capacity: number, actors: number): Bag",
+    "add(bag: Bag, item: Item): (Item?, string?)",
+    "get(bag: Bag, id: number): Item?",
+    "owner(bag: Bag, id: number): number?",
+    "equipped(bag: Bag, actor: number, slot: string): Item?",
+    "equip(bag: Bag, actor: number, id: number): (boolean, string?)",
+    "unequip(bag: Bag, actor: number, slot: string): Item?",
+    "remove(bag: Bag, id: number): (Item?, string?)",
+]

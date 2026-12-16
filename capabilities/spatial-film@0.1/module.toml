@@ -1,0 +1,8 @@
+id = "spatial-film"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+description = "Per-view planar reflection captures with rough, wet and glass surface response."
+dependencies = []
+native_requires = ["spatial.mesh@1", "spatial.view@1", "spatial.draw@1"]
+interface = ["setup(settings: FilmView): ()","source(mesh: Mesh, model: Matrix | SpatialTransform?, settings: DrawOptions?): ()","draw(sheet: Sheet, model: Matrix | SpatialTransform?, settings: FilmOptions): ()"]

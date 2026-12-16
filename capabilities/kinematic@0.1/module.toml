@@ -1,0 +1,13 @@
+id = "kinematic"
+version = "0.1"
+kind = "luau"
+runtime = "0.2"
+description = "Axis-separated platform character sweeps, moving supports, coyote time, buffered jumps, and variable jump height."
+dependencies = []
+interface = [
+    "sweep_x(x: number, y: number, target_x: number, half_width: number, height: number, colliders: {Collider}, skin: number?): (number, Collider?)",
+    "sweep_y(x: number, y: number, target_y: number, half_width: number, height: number, colliders: {Collider}, skin: number?, carried: Collider?): (number, Collider?, boolean)",
+    "carry(x: number, y: number, support: Collider?): (number, number)",
+    "jump_timers(coyote: number, buffer: number, grounded: boolean, pressed: boolean, dt: number, assist: JumpAssist): (number, number)",
+    "cut_jump(velocity_y: number, held: boolean, can_cut: boolean, release_speed: number): (number, boolean)",
+]

@@ -1,0 +1,12 @@
+id = "spatial"
+version = "0.2"
+runtime = "0.4"
+kind = "luau"
+description = "Sparse uniform grid for points, bounds and local world queries."
+dependencies = []
+interface = [
+    "new(cell_size: number): Grid",
+    "clear(grid: Grid): ()",
+    "insert(grid: Grid, x: number, y: number, width: number, height: number, value: any): ()",
+    "query(grid: Grid, left: number, top: number, right: number, bottom: number, out: {any}?): {any}",
+]

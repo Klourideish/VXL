@@ -1,0 +1,20 @@
+id = "world-geography"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+description = "Finite watershed survey, settlement studies, atlas plates and bounded ground materialisation."
+dependencies = []
+native_provides = ["world.geography@1"]
+native_requires = ["voxel.world@1"]
+interface = [
+ "open(options: SurveyConfig): Survey",
+ "Survey:ready(wait: boolean?): boolean",
+ "Survey:revise(options: SurveyConfig): ()",
+ "Survey:swap(): boolean",
+ "Survey:catalog(): SurveyCatalog",
+ "Survey:plate(layer: number, reuse: buffer?): buffer",
+ "Survey:cell(x: number, z: number): SurveyPoint",
+ "Survey:terrain(options: VoxelOptions): VoxelWorld",
+ "Survey:horizon(x: number, z: number, radius: number): boolean",
+ "Survey:sky(wait: boolean?): {VoxelPart}?",
+]

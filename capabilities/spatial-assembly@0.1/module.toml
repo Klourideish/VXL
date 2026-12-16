@@ -1,0 +1,15 @@
+id = "spatial-assembly"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+description = "Share articulated geometry and material topology; commit a rigid hierarchy and skin palettes once for any number of cameras."
+dependencies = []
+native_provides = ["spatial.assembly@1"]
+native_requires = ["spatial.mesh@1", "spatial.view@1", "spatial.draw@1", "spatial.quality@1"]
+interface = [
+    "new(definition: AssemblyDefinition): AssemblyTemplate",
+    "AssemblyTemplate:instance(measure: boolean?): AssemblyActor",
+    "AssemblyActor:prepare(root: SpatialModel?, locals: {[number]: SpatialModel}?, skins: {[number]: DualPalette | {Matrix}}?, materials: {[number]: AssemblyMaterial}?): ()",
+    "AssemblyActor:draw(): number",
+    "AssemblyActor:stats(): AssemblyStats",
+]

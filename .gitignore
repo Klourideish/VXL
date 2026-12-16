@@ -1,0 +1,42 @@
+/verification/output/
+/build/
+/out/
+/exports/
+/saves/
+/cache/
+/.vscode/
+/.idea/
+/.env*
+/*.vxl
+/*.vxw
+/*.png
+/*.wav
+/*.d.luau
+/*.json
+*.log
+*.tmp
+*.pdb
+*.key
+*.pem
+*.zip
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store
+
+# Release downloads stay outside Git.
+!/COMPONENTS.json
+*.exe
+*.dll
+*.lib
+*.obj
+*.ilk
+*.dmp
+/playables/
+/Play Bento Brawl.cmd
+/Edit Bento Brawl.cmd
+/Play Buoy.cmd
+/Play Lantern Line.cmd
+/Open Living Room.cmd
+/release/
+/owner-review/

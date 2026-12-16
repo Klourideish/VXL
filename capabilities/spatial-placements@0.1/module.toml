@@ -1,0 +1,13 @@
+id = "spatial-placements"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+description = "Select ordered assembly placements and report target visibility through authored opaque rectangles for upright perspective cameras."
+dependencies = []
+native_provides = ["spatial.placements@1"]
+native_requires = ["spatial.assembly@1"]
+interface = [
+    "new(items: {Placement}, targets: {PlacementBounds}?, walls: {PlacementSpan}?): Placements",
+    "Placements:moving(spans: {PlacementSpan}): ()",
+    "Placements:draw(camera: PlacementCamera): (PlacementCounts, {boolean})",
+]

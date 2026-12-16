@@ -1,0 +1,12 @@
+id = "vector-assembly"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+description = "Retain ordered local-space SVG fills, gradient fills and strokes for repeated vector drawing."
+dependencies = []
+native_provides = ["vector.assembly@1"]
+interface = [
+    "compile(ops: {VxlVectorOperation}): VxlVectorAssembly",
+    "prepared_assembly(label: string, revision: number, parameters: string, inputs: {string}, build: () -> VxlVectorAssembly): VxlVectorAssembly",
+    "VxlVectorAssembly:draw(): ()",
+]

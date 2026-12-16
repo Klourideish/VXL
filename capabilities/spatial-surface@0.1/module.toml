@@ -1,0 +1,21 @@
+id = "spatial-surface"
+version = "0.1"
+runtime = "0.4"
+kind = "luau"
+description = "Extend spatial-builder with pole fans, named regions, landmarks, UV seams, arc-length rails, matched lofts and adaptive Coons patches."
+dependencies = ["spatial-builder@0.1"]
+interface = [
+    "new(options: BuilderOptions?): SurfaceBuilder",
+    "segments(radius: number, tolerance: number): number",
+    "adaptive(point: (number) -> (number, number, number), options: CurveOptions): ({Vec3}, CurveReport)",
+    "builder:beginRegion(name: string)",
+    "builder:endRegion()",
+    "builder:anchor(name: string, index: number)",
+    "builder:boundary(name: string, indices: {number}, kind: string?)",
+    "builder:split(index: number, u: number, v: number): number",
+    "builder:shade(): {number}",
+    "builder:fan(hub: number, ring: {number}, reverse: boolean?)",
+    "builder:rail(cols: number, path: {Vec3}, section: SweepFn, options: RailOptions?): RailReport",
+    "builder:matched(sections: {Ring}, color: Paint, options: LoftOptions?): GridReport",
+    "builder:patch(edges: PatchEdges, color: Paint, options: PatchOptions): PatchReport",
+]

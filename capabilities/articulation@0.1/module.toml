@@ -1,0 +1,28 @@
+id = "articulation"
+version = "0.1"
+kind = "luau"
+runtime = "0.4"
+description = "Explicit affine bind frames, constrained 3D limbs and chains, transported spline palettes, assisted weights and moving support locks."
+dependencies = ["spatial-render@0.8", "spatial-path@0.1"]
+interface = [
+    "transform(model: SpatialModel?): Matrix",
+    "zyx(x: number, y: number, z: number, roll: number?, yaw: number?, pitch: number?, sx: number?, sy: number?, sz: number?): Matrix",
+    "compose(parent: Matrix, localFrame: Matrix): Matrix",
+    "point(m: Matrix, x: number, y: number, z: number): Vec3",
+    "vector(m: Matrix, x: number, y: number, z: number): Vec3",
+    "inverse(m: Matrix): Matrix",
+    "inverse_bind(rest: {Matrix}): {Matrix}",
+    "palette(inverseBind: {Matrix}, posed: {Matrix}, out: {Matrix}?): {Matrix}",
+    "inspect(m: Matrix): FrameReport",
+    "two_link(root: Vec3, target: Vec3, a: number, b: number, options: LimbOptions?): (Vec3, Vec3, LimbReport)",
+    "chain(points: {Vec3}, target: Vec3, options: ChainOptions?): ({Vec3}, ChainReport)",
+    "limit_rotation(q: {number}, axis: Vec3, options: RotationLimits): ({number}, RotationReport)",
+    "frames(points: {Vec3}, options: FrameOptions?): ({Matrix}, FrameStats)",
+    "spline(points: {Vec3}, intervals: number, options: FrameOptions?): ({Matrix}, FrameStats)",
+    "flow(intervals: number, path: (number) -> (number, number, number), side: number?): {Matrix}",
+    "weights(p: Vec3, segments: {WeightSegment}, override: {[number]: number}?): ({number}, {number}, number)",
+    "pin(support: Matrix, world: Vec3, generation: number): SupportLock",
+    "follow(lock: SupportLock, support: Matrix?, generation: number): (Vec3?, string?)",
+    "plant(lock: SupportLock?, desired: Vec3, weight: number, support: Matrix?, generation: number, breakDistance: number?): (Vec3, SupportLock?, string)",
+    "contact(target: Vec3, actual: Vec3, normal: Vec3): ContactReport",
+]

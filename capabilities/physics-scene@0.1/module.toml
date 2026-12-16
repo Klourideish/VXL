@@ -1,0 +1,17 @@
+id = "physics-scene"
+version = "0.1"
+kind = "luau"
+runtime = "0.4"
+description = "Manage Rapier bodies and joints with logical tags. Capture plain-data motion and authored constraints to rebuild a scene after reload."
+dependencies = ["physics@0.3"]
+interface = [
+    "new(options: SceneOptions?): Scene",
+    "add_body(scene: Scene, tag: string, options: BodyOptions, velocity: Velocity?): number",
+    "body(scene: Scene, tag: string): number?",
+    "remove_body(scene: Scene, tag: string): boolean",
+    "add_joint(scene: Scene, tag: string, definition: PinDefinition | SpringDefinition): number",
+    "joint(scene: Scene, tag: string): number?",
+    "remove_joint(scene: Scene, tag: string): boolean",
+    "capture(scene: Scene): Snapshot",
+    "restore(snapshot: Snapshot): Scene",
+]

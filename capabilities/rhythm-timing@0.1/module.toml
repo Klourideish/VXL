@@ -1,0 +1,18 @@
+id = "rhythm-timing"
+version = "0.1"
+kind = "native"
+runtime = "0.3"
+description = "Sample-clocked audio transport with timestamped player actions, host-timestamp mapping and local music-library playback for rhythm games and chart tools."
+dependencies = []
+interface = [
+    "available(): boolean",
+    "now(): number",
+    "play(asset: string, start: number?, gain: number?, paused: boolean?): number",
+    "position(handle: number): (number?, string?, number?, string?)",
+    "position_at(handle: number, time: number): number?",
+    "pause(handle: number): boolean",
+    "resume(handle: number): boolean",
+    "seek(handle: number, seconds: number): boolean",
+    "stop(handle: number): boolean",
+    "presses(handle: number?): {Press}",
+]

@@ -1,0 +1,33 @@
+id = "voxel-world"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+description = "Editable sparse terrain and rolling survey pages, angular shapes, exact surface queries, greedy section meshing and revisioned deltas."
+dependencies = []
+native_provides = ["voxel.world@1"]
+native_requires = ["spatial.mesh@1", "spatial.view@1", "spatial.draw@1"]
+interface = [
+    "new(options: VoxelOptions): VoxelWorld",
+    "batch(parts: {{mesh: SpatialMesh, x: number, y: number, z: number}}): {SpatialMesh}",
+    "VoxelWorld:heightmap(x: number,z: number,nx: number,nz: number,data: buffer): number",
+    "VoxelWorld:seal(): ()",
+    "VoxelWorld:fill(x: number,y: number,z: number,nx: number,ny: number,nz: number,m: number,shape: number?): (number,number)",
+    "VoxelWorld:edit(rows: {{number}}): (number,number)",
+    "VoxelWorld:get(x: number,y: number,z: number): (number,number)",
+    "VoxelWorld:ground(x: number,z: number,ceiling: number?): (number?,number)",
+    "VoxelWorld:floor(x: number,y: number,z: number,fx: number,fz: number): number",
+    "VoxelWorld:shape(id: number): VoxelShape",
+    "VoxelWorld:material(id: number): VoxelMaterial",
+    "VoxelWorld:contact(x: number,y: number,z: number,dir: number): number",
+    "VoxelWorld:opening(x: number,y: number,z: number,dir: number,level: number?): number",
+    "VoxelWorld:free_volume(x: number,y: number,z: number,level: number): number",
+    "VoxelWorld:pump(maximum: number?,wait: boolean?): ({VoxelSection},number)",
+    "VoxelWorld:focus(x: number,z: number,radius: number): number",
+    "VoxelWorld:resident(x: number,z: number): boolean",
+    "VoxelWorld:close(): ()",
+    "VoxelWorld:ray(x: number,y: number,z: number,dx: number,dy: number,dz: number,length: number): VoxelHit?",
+    "VoxelWorld:move(x: number,y: number,z: number,dx: number,dy: number,dz: number,radius: number,height: number,step: number): (number,number,number,boolean)",
+    "VoxelWorld:save(): string",
+    "VoxelWorld:load(checkpoint: string): number",
+    "VoxelWorld:stats(): {[string]: number}",
+]

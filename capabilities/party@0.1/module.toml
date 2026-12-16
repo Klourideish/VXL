@@ -1,0 +1,18 @@
+id = "party"
+version = "0.1"
+kind = "luau"
+runtime = "0.2"
+description = "Build a slot-stable local party, schedule seeded event decks, assign rotating roles, and advance and score independent gameplay rounds."
+dependencies = ["lobby@0.1"]
+interface = [
+    "allocate(joined: {boolean}, size: number): {Participant}",
+    "new(players: {Participant}, seed: number): Session",
+    "random(session: Session): number",
+    "shuffle(session: Session, items: {T}): {T}",
+    "schedule(session: Session, ids: {string}, count: number): ()",
+    "next_event(session: Session): string?",
+    "begin_round(session: Session, id: string, duration: number, format: Format, countdown: number?): Round",
+    "advance(round: Round, dt: number, ready: boolean?): Phase",
+    "rank(values: {number}): {Placement}",
+    "settle(session: Session, values: {number}, award: Award?): {Placement}?",
+]

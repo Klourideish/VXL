@@ -1,0 +1,35 @@
+id = "world-stream"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+native_provides = ["world.regions@1"]
+description = "Compressed regional assets, predictive observer windows, scheduled activation, simulation relevance, alarms, local coordinates and sparse journal transactions."
+interface = [
+    "open(): WorldStream",
+    "relative(cell: number, offset: number, origin: number, cellSize: number): number",
+    "normalize(cell: number, offset: number, cellSize: number): (number, number)",
+    "window(columns: number, rows: number, observers: {WorldObserver}): RegionPlan",
+    "WorldStream:plan(regions: RegionPlan, deadline: number?): ()",
+    "WorldStream:restore_clock(tick: number): ()",
+    "WorldStream:track(id: number, region: number?, interval: number?, urgent: boolean?): ()",
+    "WorldStream:wake(id: number, tick: number?): ()",
+    "WorldStream:members(region: number): {number}",
+    "WorldStream:advance(): ({WorldUpdate}, RegionTransition?)",
+    "WorldStream:mesh(region: number, slot: number): Mesh",
+    "WorldStream:finish(region: number, slot: number): LayeredMaterial",
+    "WorldStream:patch(rows: {WorldEdit}): ()",
+    "WorldStream:try_checkpoint(): boolean",
+    "WorldStream:ready(): boolean",
+    "WorldStream:cancel(): ()",
+    "WorldStream:commit(): RegionTransition",
+    "WorldStream:regions(set: string): {number}",
+    "WorldStream:page(id: number, slot: number?): buffer",
+    "WorldStream:stats(): RegionStats",
+    "WorldStream:read(id: number, key: string): string?",
+    "WorldStream:edit(id: number, key: string, value: string?): ()",
+    "WorldStream:transfer(from: number, to: number, key: string, value: string, sourceMarker: string?): ()",
+    "WorldStream:changes(id: number): {[string]: string}",
+    "WorldStream:checkpoint(): ()",
+    "WorldStream:flush(): ()"
+]
+dependencies = []

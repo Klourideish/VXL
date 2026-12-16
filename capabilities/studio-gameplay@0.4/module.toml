@@ -1,0 +1,9 @@
+id = "studio-gameplay"
+version = "0.4"
+runtime = "0.4"
+kind = "luau"
+description = "Runs Studio scenes, plane composition, project-scoped blueprints, native physics and character behaviour."
+dependencies = ["physics@0.3", "physics-3d@0.3", "spatial-render@0.8", "character-emotion@0.2"]
+interface = [
+    "start(document: StudioDocument, scripts: {[string]: StudioScript}?, options: StudioOptions?): StudioGame",
+]

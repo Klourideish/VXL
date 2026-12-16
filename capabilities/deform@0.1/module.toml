@@ -1,0 +1,12 @@
+id = "deform"
+version = "0.1"
+kind = "luau"
+runtime = "0.2"
+description = "Skin a connected vector contour with multiple bone influences, apply pose corrections, and form animated ribbons from paired edge curves."
+dependencies = []
+interface = [
+    "new(knots: {Knot}, samples: number?): Contour",
+    "sample(contour: Contour, bones: {Affine}, out: {number}?, posed_knots: {number}?, correct: (({number}) -> ())?): {number}",
+    "ribbon(steps: number, edges: (number, number) -> (number, number, number, number), out: {number}?): {number}",
+    "wave(fraction: number, time: number, amplitude: number, rate: number, lag: number, phase: number?): number",
+]

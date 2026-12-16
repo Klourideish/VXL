@@ -1,0 +1,10 @@
+id = "image-similarity"
+version = "0.2"
+runtime = "0.4"
+kind = "native"
+description = "Compare finished artwork offline using tolerant alignment, silhouette and internal structure, directional edges, colour, composition, and detail."
+interface = [
+    "prepare(width: number, height: number, rgba: buffer, paper: string, options: {grid: number?, tolerance: number?}?): ImageReference",
+    "ImageReference:compare(rgba: buffer): ImageComparison",
+]
+dependencies = []

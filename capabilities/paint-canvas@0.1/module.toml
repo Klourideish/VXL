@@ -1,0 +1,23 @@
+id = "paint-canvas"
+version = "0.1"
+kind = "native"
+runtime = "0.4"
+description = "Mutable opaque 2D paper with continuous strokes, fills, shapes, grouped undo and retained texture drawing."
+dependencies = []
+interface = [
+    "new(width: number, height: number, background: string, history: number?): Canvas",
+    "Canvas:size(): (number, number)",
+    "Canvas:draw(x: number, y: number, width: number, height: number): ()",
+    "Canvas:begin(): ()",
+    "Canvas:commit(): ()",
+    "Canvas:stroke(x1: number, y1: number, x2: number, y2: number, width: number, ink: string): boolean",
+    "Canvas:shape(kind: 'line' | 'rect' | 'ellipse' | 'triangle' | 'diamond', x1: number, y1: number, x2: number, y2: number, width: number, ink: string, filled: boolean?): boolean",
+    "Canvas:polygon(points: {number}, ink: string): boolean",
+    "Canvas:fill(x: number, y: number, ink: string): boolean",
+    "Canvas:clear(): boolean",
+    "Canvas:reset(): boolean",
+    "Canvas:undo(): boolean",
+    "Canvas:redo(): boolean",
+    "Canvas:pixels(): buffer",
+    "Canvas:load(rgba: buffer): boolean",
+]

@@ -1,0 +1,72 @@
+[[assets]]
+from = "shared/human@0.2/human.luau"
+to = "assets/human/human.luau"
+
+[[assets]]
+from = "shared/human@0.2/rig.luau"
+to = "assets/human/rig.luau"
+
+[[assets]]
+from = "shared/human@0.2/shape.luau"
+to = "assets/human/shape.luau"
+
+[[assets]]
+from = "shared/human@0.2/examples.luau"
+to = "assets/human/examples.luau"
+
+
+[[assets]]
+from = "shared/human@0.2/schema.json"
+to = "assets/human/schema.json"
+
+[[assets]]
+from = "shared/human@0.2/surface.skin"
+to = "assets/human/surface.skin"
+
+[[assets]]
+from = "shared/human@0.2/finish.skin"
+to = "assets/human/finish.skin"
+
+[[assets]]
+from = "shared/human@0.2/fields1.skin"
+to = "assets/human/fields1.skin"
+
+[[assets]]
+from = "shared/human@0.2/fields2.skin"
+to = "assets/human/fields2.skin"
+
+[[assets]]
+from = "shared/human@0.2/fields3.skin"
+to = "assets/human/fields3.skin"
+
+[[assets]]
+from = "shared/human@0.2/fields4.skin"
+to = "assets/human/fields4.skin"
+
+[[assets]]
+from = "shared/human@0.2/fields5.skin"
+to = "assets/human/fields5.skin"
+
+[[assets]]
+from = "shared/human@0.2/fields6.skin"
+to = "assets/human/fields6.skin"
+
+[[assets]]
+from = "shared/human@0.2/fields7.skin"
+to = "assets/human/fields7.skin"
+[[assets]]
+from = "shared/atlas-light@0.1/studio.luau"
+to = "assets/light/studio.luau"
+
+[[assets]]
+from = "shared/atlas-light@0.1/paint.luau"
+to = "assets/light/paint.luau"
+
+[[assets]]
+from = "shared/atlas-light@0.1/lights.luau"
+to = "assets/light/lights.luau"
+
+[[assets]]
+from = "shared/atlas-light@0.1/brush.luau"
+to = "assets/light/brush.luau"
+

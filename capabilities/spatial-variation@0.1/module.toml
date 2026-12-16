@@ -1,0 +1,8 @@
+id = "spatial-variation"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+description = "Combine reusable relief finishes with independently mapped local weathering."
+dependencies = ["spatial-material@0.4"]
+native_requires = ["spatial.mesh@1", "spatial.view@1", "spatial.draw@1", "spatial.quality@1"]
+interface = ["bind(base: SurfaceSheet, variation: LayeredMaterial, baseMap: {number}?, variationMap: {number}?, mode: string?): SurfaceSheet"]

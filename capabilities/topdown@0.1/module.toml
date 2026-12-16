@@ -1,0 +1,10 @@
+id = "topdown"
+version = "0.1"
+kind = "luau"
+runtime = "0.2"
+description = "Move centered top-down bodies with wall sliding and cast segments against static rectangular solids."
+dependencies = ["kinematic@0.1"]
+interface = [
+    "move(x: number, y: number, dx: number, dy: number, half_width: number, half_height: number, solids: {Solid}): (number, number, Solid?, Solid?)",
+    "cast(x: number, y: number, dx: number, dy: number, solids: {Solid}, padding: number?): (number, Solid?)",
+]

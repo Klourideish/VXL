@@ -1,0 +1,29 @@
+id = "spatial-render"
+version = "0.8"
+runtime = "0.4"
+kind = "native"
+description = "Budgeted geometry prewarming, adaptive prepared geometry, reusable multi-view packet snapshots, camera-specific detail, batched rendering, coherent sky and persistent shadows."
+dependencies = []
+native_provides = ["spatial.mesh@1", "spatial.view@1", "spatial.draw@1", "spatial.quality@1", "spatial.projection@1", "spatial.lighting-profile@1", "spatial.shadow-atlas@1", "spatial.local-visibility@1"]
+interface = [
+    "mesh(vertices: {number}, indices: {number}?, colors: {string}?, skin: Skin?): Mesh",
+    "prepared_mesh(label: string, revision: number, parameters: string, inputs: {string}, build: () -> Mesh): (Mesh, number, number)",
+    "prepared_mesh_read(label: string, revision: number, parameters: string, inputs: {string}): (Mesh?, number?, number?)",
+    "prepared_mesh_store(label: string, revision: number, parameters: string, inputs: {string}, mesh: Mesh): (Mesh, number, number)",
+    "Mesh:replace(vertices: {number}, indices: {number}?, colors: {string}?, skin: Skin?): ()",
+    "Mesh:geometry(): ({number}, {number})",
+    "view(x: number, y: number, width: number, height: number, camera: SpatialLocalVisibilityCamera, draw: (SpatialView) -> ()): ()",
+    "describe_view(x: number, y: number, width: number, height: number, camera: SpatialLocalVisibilityCamera, clip: Viewport?): SpatialView",
+    "SpatialView:project(x: number, y: number, z: number): (number?, number?, number?, boolean)",
+    "SpatialView:ray(x: number, y: number): (number?, number?, number?, number?, number?, number?)",
+    "draw(geometry: Mesh | SurfaceSheet, model: Matrix | SpatialTransform?, settings: InstanceOptions?): ()",
+    "packet(rows: {{any}}): SpatialPacket",
+    "prime(geometry: Mesh | SurfaceSheet, level: number?): ()",
+    "capture_packet(reuse: SpatialPacket?): SpatialPacket",
+    "draw_packet(packet: SpatialPacket): ()",
+    "dual_palette(poses: {{number}}): DualPalette",
+    "transform(options: SpatialTransform): Matrix",
+    "transform_2d(): (number, number, number, number, number, number)",
+    "occluders(boxes: {SpatialOccluder}): SpatialOccluders",
+    "probes(grid: IrradianceOptions): IrradianceGrid",
+]

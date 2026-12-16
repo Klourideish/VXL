@@ -1,0 +1,19 @@
+schema = 3
+id = "bento-brawl"
+title = "Bento Brawl"
+description = "Four tiny delivery bots. One flying sushi bar. Punch, boost and volley lunch to score five ring-outs!"
+version = "1.0.1"
+runtime = "0.4"
+entry = "main.luau"
+players_min = 1
+players_max = 2
+simulation_hz = 60
+capabilities = [
+    "combat-clock@0.1",
+    "motion@0.1",
+    "visual-effects@0.1",
+    "pose-kit@0.1",
+    "spatial-construction@0.1",
+    "spatial-render@0.8",
+    "spatial-surface@0.1",
+]

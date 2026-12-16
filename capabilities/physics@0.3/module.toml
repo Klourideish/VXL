@@ -1,0 +1,29 @@
+id = "physics"
+version = "0.3"
+runtime = "0.4"
+kind = "native"
+native_provides = ["physics.authoring-2d@1"]
+description = "Rapier 2D with independently filtered compound collider parts, filled polygons, and body-pair contact diagnostics."
+interface = [
+    "world(gravity_x: number?, gravity_y: number?, fixed_dt: number?): World",
+    "World:add(body: BodyOptions | AuthoredBody): number",
+    "World:step(): ()",
+    "World:contacts(output: {Contact}?): {Contact}",
+    "World:pose(id: number): (number, number, number)",
+    "World:velocity(id: number): (number, number, number)",
+    "World:set_pose(id: number, x: number, y: number, angle: number?): ()",
+    "World:set_velocity(id: number, x: number, y: number, angular: number?): ()",
+    "World:set_target(id: number, x: number, y: number, angle: number?): ()",
+    "World:set_force(id: number, x: number, y: number): ()",
+    "World:impulse(id: number, x: number, y: number): ()",
+    "World:impulse_at(id: number, ix: number, iy: number, x: number, y: number): ()",
+    "World:touching(a: number, b: number): boolean",
+    "World:contact_impulse(a: number, b: number): number",
+    "World:pin(a: number, b: number, ax: number, ay: number, bx: number, by: number): number",
+    "World:spring(a: number, b: number, length: number, stiffness: number, damping: number, options: SpringOptions?): number",
+    "World:joint_points(id: number): (number?, number?, number?, number?)",
+    "World:remove_joint(id: number): boolean",
+    "World:remove(id: number): boolean",
+]
+dependencies = []
+

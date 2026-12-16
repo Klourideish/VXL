@@ -1,0 +1,11 @@
+id = "rhythm-chart"
+version = "0.1"
+kind = "luau"
+runtime = "0.3"
+description = "Generate playable choreography from a music analysis for any lane vocabulary, with physical transition costs, phrase reuse and sustained sequences."
+dependencies = ["beatmap@0.1"]
+interface = [
+    "generate(analysis: MusicAnalysis, options: ChartOptions): ChartResult",
+    "encode(result: ChartResult): string",
+    "decode(text: string, lanes: number, duration: number, holdLane: number?, period: number): (ChartResult?, string?)",
+]

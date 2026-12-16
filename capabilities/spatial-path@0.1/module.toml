@@ -1,0 +1,11 @@
+id = "spatial-path"
+version = "0.1"
+kind = "luau"
+runtime = "0.1"
+description = "Centripetal splines with distance-based sampling, 3D tangents, and bounded projection for rails, camera tracks, and spatial routes."
+dependencies = []
+interface = [
+    "new(points: {{number}}, resolution: number?): Path",
+    "sample(path: Path, distance: number): (number, number, number, number, number, number)",
+    "project(path: Path, x: number, y: number, z: number, start_distance: number?, end_distance: number?): (number, number)",
+]

@@ -1,0 +1,2299 @@
+{
+  "project": "VXL",
+  "edition": "M0.33 Public Technical Preview 1",
+  "status": "final",
+  "release": "vxl-m033-preview.1",
+  "distribution": "GitHub authoring repository",
+  "licensor": "Kyle Morgan",
+  "creative_attribution": "VXL Contributors",
+  "credits": "Retain individual and third-party credits and notices.",
+  "runtime_included": false,
+  "compatible_runtime": {
+    "engine_fingerprint": "bd8d8685676789dd02c50fdab5db29269f34e911edbe1257eb1d51a2b4c60600",
+    "game_api_max": "0.4",
+    "profile": "release",
+    "project_schemas": [
+      1,
+      2,
+      3
+    ],
+    "release": "vxl-m033-preview.1",
+    "runtime_version": "0.33.0",
+    "source_revision": "sha256:7c03ef31a0bac8c6134ba09d21cfbab02a1a63c02340a01f097b67584348cc96",
+    "target": "x86_64-pc-windows-gnullvm"
+  },
+  "rules": "licenses/SCOPE.md",
+  "terms": "LICENSE.md",
+  "third_party": "notices/components.json",
+  "manifest_excludes_itself": true,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 181,
+      "sha256": "a620fc6552d9baa31fb734566109232fa2571cfa6aeaaa073049ea374735aeb7",
+      "scope": "MIT"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug.md",
+      "bytes": 620,
+      "sha256": "cd1f7811d6aaefd2bb1b0fc07c339cd1a2447d4fdf9fa06da1568d6352bf5855",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "bytes": 28,
+      "sha256": "1f103c6a9dd07cd13a9a6f17ace6b813f47747eb9cb7e00488cb2073caaf91bb",
+      "scope": "MIT"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feedback.md",
+      "bytes": 467,
+      "sha256": "6271b541543cbdd99f5504a76c92e8e4411be93504877669323ba5545b490968",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 442,
+      "sha256": "3bff83fb2666ca2e6071b22931eefbbbf2f5b1ee85a358d2111736bf83746659",
+      "scope": "MIT"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 2366,
+      "sha256": "d44cb905022819c01ace025b57b4d4451a4e678a3916584a4e725eb0a70ad1cb",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "assets/catalogue.json",
+      "bytes": 1557,
+      "sha256": "e251c843bdbd1f03a598975ff2a46e2ea6cf12fc76a198aa4e89306564941933",
+      "scope": "MIT"
+    },
+    {
+      "path": "assets/LIBRARY.md",
+      "bytes": 2732,
+      "sha256": "5e546ece4b4f33b3e91ffa993541fa26199a6f446952f0df9b7fbe71ed3f31a7",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "assets/shared/ashcombe@0.1/collection.luau",
+      "bytes": 4098,
+      "sha256": "260e961a143a82ee7aa66181416f0dbe0a0780a08764ac495c5a5b74322a3784",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/ashcombe@0.1/DIMENSIONS.md",
+      "bytes": 1707,
+      "sha256": "927500c24d7e7912c933711142d455c28065f475edd2aeb58c1ac12ca35f9799",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "assets/shared/ashcombe@0.1/finishes.luau",
+      "bytes": 6746,
+      "sha256": "4eae364365bf544fa41e6ed63d48645f50d7460f91342ab728f497f19ff7efa6",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/ashcombe@0.1/fittings.luau",
+      "bytes": 4068,
+      "sha256": "bcb517d2f234b1256d7e5601fffe0926db1c22ff1eb7a3c81aa607d5ce489e8b",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/ashcombe@0.1/INTEGRATION.md",
+      "bytes": 4196,
+      "sha256": "da1deb2581add7ae6730643df540ecdc8d4885231983a4e656d35e21382dba47",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "assets/shared/ashcombe@0.1/parts.luau",
+      "bytes": 8637,
+      "sha256": "b5811c10488108849e19765dcdd8fd6b1272f1b698137dd640678b35998ffc38",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/ashcombe@0.1/README.md",
+      "bytes": 3127,
+      "sha256": "885ee88e0c4712ec57813a75b8302233c439144adaee5b4e5fa648db75d45b8b",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "assets/shared/ashcombe@0.1/seating.luau",
+      "bytes": 2874,
+      "sha256": "a2c283992027306118fab68b81491fe5d1ba4932a27e71e72ec515c19501d526",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/ashcombe@0.1/textiles.luau",
+      "bytes": 3436,
+      "sha256": "e9d02a1efc812c243a956afdf492c36c5f2782caaf8c168a17d35a688bc13306",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/ashcombe@0.1/woodwork.luau",
+      "bytes": 7054,
+      "sha256": "0266d318996713c35339d7822ae14220bb26fc1f5c9837937704380d41628fa0",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/cast.luau",
+      "bytes": 5321,
+      "sha256": "1b5b2f990848b2dec2019bf707ed8bdc01c53638cff603c561c4b68d24f66017",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/groom.luau",
+      "bytes": 14326,
+      "sha256": "9b326a8330c72cb2cd085d46c1797143983b029230a16529d7e1e9e9edcb6984",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/INTEGRATION.md",
+      "bytes": 7384,
+      "sha256": "3d3636c3d6c929bd6e65b8b41fd03b74b3d82fce07aaab84f4dd5c875a14f3c9",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/locks.luau",
+      "bytes": 7415,
+      "sha256": "eeeeaa0f5c6ac721e97f197c7abd7291353df49812c2be005f138062c18cdb79",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/motion.luau",
+      "bytes": 2406,
+      "sha256": "1c6ad06743b4682cda1baff9a9f03ebfac47a0122681abd42cb80280e4944dfe",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/pins.luau",
+      "bytes": 3316,
+      "sha256": "5f1d486b26416a354950a8062cf60717508cc13ac725700831e8664e1f71fc62",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/README.md",
+      "bytes": 1339,
+      "sha256": "e122f08fa37e96d28fddb457b852349cc196400d3870d0a5e3a82f9465f02181",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/recipe.luau",
+      "bytes": 1563,
+      "sha256": "96141f347f787eb99f73cdca198ecb011b3a8bdae5dcaf237057ef8d1cfee9bc",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/scalp.luau",
+      "bytes": 3631,
+      "sha256": "23993e413122d14113ce582fb6f2d1c6722487ce8b0259ccfa9d9188a2290f08",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/SOURCES.md",
+      "bytes": 1438,
+      "sha256": "9eddbf6ed4c94247b497cef8521d46888c1efdc9733dcacb2ef800df3a5b337c",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/surface/brush.luau",
+      "bytes": 8352,
+      "sha256": "1a03186fbe32371b103e9bcc527c8a0d5dfc971ad874adc5762641555f8fe45e",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/surface/paint.luau",
+      "bytes": 11231,
+      "sha256": "5e5ceaede19adf6befc780b2d2d11b438f53f7e4b5e37ee7b90436ec1aadb7c2",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/surface/performance.luau",
+      "bytes": 7510,
+      "sha256": "f8015de600f38999997a9249c54d446c02262c971d3497c4b988a32fe18c5266",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/surface/studio.luau",
+      "bytes": 8572,
+      "sha256": "779d209491f4435ffd4d24fc0b1227a93e39fb10fde0daf856876d001a3b352e",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-hair@0.1/tailor.luau",
+      "bytes": 2664,
+      "sha256": "cc7a1998a6df39118c7be02cb68c52c0faa3b738a2c86d3c59d8fff103378a03",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-light@0.1/brush.luau",
+      "bytes": 8263,
+      "sha256": "6ec4b0ba0405f9bd0945c09855a2607f94812e6ee052096e0c03a124f65bde19",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-light@0.1/lights.luau",
+      "bytes": 3338,
+      "sha256": "43c7be0039939f92e506c40e61afe43b3693c1a87cbe6c4666fe8bc04f0b373b",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-light@0.1/mounts.toml",
+      "bytes": 1506,
+      "sha256": "95f4599ec19cbcf336ebd08ba66221a788097541eeac745b449f52e0cd6690f6",
+      "scope": "MIT"
+    },
+    {
+      "path": "assets/shared/atlas-light@0.1/paint.luau",
+      "bytes": 8834,
+      "sha256": "a44225b8412caaba95337344c6e2d5afc7b6c5c2ec545d97e3b160a55e3d101e",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/atlas-light@0.1/README.md",
+      "bytes": 9293,
+      "sha256": "9127cabdc3e8fd07087cc233391dc470dd26b8515b57ec0961dc1a941b52db3e",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "assets/shared/atlas-light@0.1/SOURCES.md",
+      "bytes": 1061,
+      "sha256": "0855bfec09338899a622e5f549bc13610545ae514cbc4d3d101aaf0f5707428b",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "assets/shared/atlas-light@0.1/studio.luau",
+      "bytes": 8097,
+      "sha256": "35708fc799cf8a57a3e22c1d108f603e75e3929fb410a61ac9bcea093d6ed78e",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/human@0.2/CC0.md",
+      "bytes": 6962,
+      "sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c",
+      "scope": "CC0-1.0 legal text"
+    },
+    {
+      "path": "assets/shared/human@0.2/examples.luau",
+      "bytes": 5281,
+      "sha256": "2450265db678af6dddb325fc09b9c4c9a740a4e4d23337112a0b8d71ea39b56e",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/human@0.2/fields1.skin",
+      "bytes": 979388,
+      "sha256": "d77a4af6b65a04385ac593eb593e4814a2d5084706463ad19e02bfa07fe88d19",
+      "scope": "CC0-1.0 inputs + CC-BY-4.0 creative additions"
+    },
+    {
+      "path": "assets/shared/human@0.2/fields2.skin",
+      "bytes": 905088,
+      "sha256": "d8e5d7e7224f61523ba443c7177df32bcc4ece397b4446dfbb30ec9aedb84f87",
+      "scope": "CC0-1.0 inputs + CC-BY-4.0 creative additions"
+    },
+    {
+      "path": "assets/shared/human@0.2/fields3.skin",
+      "bytes": 945592,
+      "sha256": "b76f877d86c2b3ffdcdcddd41985b5f409450602308f35264a596b6a1848f8cb",
+      "scope": "CC0-1.0 inputs + CC-BY-4.0 creative additions"
+    },
+    {
+      "path": "assets/shared/human@0.2/fields4.skin",
+      "bytes": 986584,
+      "sha256": "19e4d577b1d2413f6ca1d65a10a8364e08b19305e74537aacb16940c3caada8e",
+      "scope": "CC0-1.0 inputs + CC-BY-4.0 creative additions"
+    },
+    {
+      "path": "assets/shared/human@0.2/fields5.skin",
+      "bytes": 982616,
+      "sha256": "dfdc74657878f29997ee9c18c4d81348f81140ef777c5d7a2e1b633ce1a06564",
+      "scope": "CC0-1.0 inputs + CC-BY-4.0 creative additions"
+    },
+    {
+      "path": "assets/shared/human@0.2/fields6.skin",
+      "bytes": 758104,
+      "sha256": "db8d4337b86bc794005e96f4e19ee09ddaec448fdd7260fedbaec54fcfdae654",
+      "scope": "CC0-1.0 inputs + CC-BY-4.0 creative additions"
+    },
+    {
+      "path": "assets/shared/human@0.2/fields7.skin",
+      "bytes": 971344,
+      "sha256": "935ef3f5e6003460c143b25984100ceae2a2f5f70eb793b3ea69a1b3f0b8a192",
+      "scope": "CC0-1.0 inputs + CC-BY-4.0 creative additions"
+    },
+    {
+      "path": "assets/shared/human@0.2/finish.skin",
+      "bytes": 366868,
+      "sha256": "a28a8453a6b5f3c55170bccf95c452b7bef5b9b4781ba3e8de63f155604fd6a6",
+      "scope": "CC0-1.0 inputs + CC-BY-4.0 creative additions"
+    },
+    {
+      "path": "assets/shared/human@0.2/human.luau",
+      "bytes": 14243,
+      "sha256": "fbe370a86440c6bc69125cbf7b12b5fcb47a3e6a343705fd2b733eef82fee654",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/human@0.2/LICENSES.md",
+      "bytes": 4448,
+      "sha256": "be471bb3b56044ef9f70244ed899c25125f1107016ce6e3f96d2cb181163f092",
+      "scope": "CC-BY-4.0 explanatory prose + upstream notices"
+    },
+    {
+      "path": "assets/shared/human@0.2/provenance.json",
+      "bytes": 33660,
+      "sha256": "959324d4f5e9ae87299e3d9e132e3556640352e2363aa46deb86a5859ada94e2",
+      "scope": "Provenance record - upstream credits preserved"
+    },
+    {
+      "path": "assets/shared/human@0.2/README.md",
+      "bytes": 9588,
+      "sha256": "1e85f35de4233d0b058d3b2d3eb6cf18d0694fcab84335e9c505ce75bacb811b",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "assets/shared/human@0.2/rig.luau",
+      "bytes": 6901,
+      "sha256": "5ae10fe75577c4f9bfed47739630c14bf56869b9ab998cad81b456d9b6c145a2",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/human@0.2/schema.json",
+      "bytes": 37785,
+      "sha256": "4c3e3d8d90b6d59d3a2d416d4d75e1495ead52905f567d9b8181781e35ea8633",
+      "scope": "CC0-1.0 graphical inputs + CC-BY-4.0 creative additions + MIT functional schema"
+    },
+    {
+      "path": "assets/shared/human@0.2/shape.luau",
+      "bytes": 9224,
+      "sha256": "dd96b8a466d28f5c6ea1c2a44b6bbddc50429a317a392396c99fc1c926d608d3",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "assets/shared/human@0.2/surface.skin",
+      "bytes": 960000,
+      "sha256": "c6661b9c1cda55552c72aa2be89e3ef920032a2965c736c9e65867d7d4e068e8",
+      "scope": "CC0-1.0 inputs + CC-BY-4.0 creative additions"
+    },
+    {
+      "path": "capabilities/articulation@0.1/main.luau",
+      "bytes": 19372,
+      "sha256": "911b76a7d7cdb7dea84af57353e0a51221edfc4de6df140f3f60d3dd3b7a6b40",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/articulation@0.1/module.toml",
+      "bytes": 1940,
+      "sha256": "f52d38a4f1e3f0bba0df75c6306cb2b88dc2b2c4744086aa6fad08605a3b4041",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/articulation@0.1/README.md",
+      "bytes": 8292,
+      "sha256": "460dc6d63e1db33fe40981843637bb6ff662147471dfc518fa99fe54f9e6079c",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/artwork@0.2/module.toml",
+      "bytes": 713,
+      "sha256": "290a93cf883508b1cede2acd251034df0613f7b6ab418459a8e4f9d0b1b5967e",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/artwork@0.2/README.md",
+      "bytes": 6315,
+      "sha256": "814119f62d06d36b4ced649e0d3f9a6b0e0f143c2b2dbd38b46eb08a96ecd728",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/beatmap@0.1/main.luau",
+      "bytes": 3266,
+      "sha256": "c9b6c136313e861bcaeb12208a115227334b7d5083f160171c12f6808b2c1a70",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/beatmap@0.1/module.toml",
+      "bytes": 562,
+      "sha256": "df7c60959bde997632078e5c17115bea6318d7b95cd0bc802b7d73a604897ba4",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/beatmap@0.1/README.md",
+      "bytes": 1839,
+      "sha256": "6dd8f7b9a5e80826283247bae5876f21e12470e723506dc307472f8e103f93ee",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/camera-compositor@0.1/main.luau",
+      "bytes": 21959,
+      "sha256": "3b87802dc274b8cd58ab4338758df0cc3c9a95d2df4f9e1f25dc78b9f7fd6f8c",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/camera-compositor@0.1/module.toml",
+      "bytes": 490,
+      "sha256": "8f42778234c5b4f5fde70849b2102e3a67d43f6058d1c48961669304fcec5744",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/camera-compositor@0.1/README.md",
+      "bytes": 6221,
+      "sha256": "348701c0af8e2b744b25d72a26e3f75e74988b483daf3a26b233104013e30f58",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/camera@0.1/main.luau",
+      "bytes": 3435,
+      "sha256": "464131addf05a9d7cc23bc916f42da59957b018dddb7a864a2633f4424032f74",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/camera@0.1/module.toml",
+      "bytes": 607,
+      "sha256": "5bfee960ea4aa281df092207cef9d6aba86010bce7072b83b231ded4a361a466",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/camera@0.1/README.md",
+      "bytes": 1931,
+      "sha256": "8e3b51eef07c351b8e7b41f5e7904ee6372aa57bb70e971f5e9eab8cf2bdc06a",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/character-emotion@0.2/main.luau",
+      "bytes": 38813,
+      "sha256": "706077de4847e391e64b8c33f4fcbaf6b30c69b76f755c27f2eb0c98630ee077",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/character-emotion@0.2/module.toml",
+      "bytes": 1174,
+      "sha256": "152d22892ccb345ff6e494438a4d798fe3f9558d1bc53bba29d22e7db2431b22",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/character-emotion@0.2/README.md",
+      "bytes": 10040,
+      "sha256": "6002b6858d33496283329d5593e8bfcbe92b8cef6fd41aa10ea667d6c9feaa08",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/character-pose@0.1/module.toml",
+      "bytes": 504,
+      "sha256": "ab2e13f52442bd60d2af5da36a41fe32473c0fe351797943b99d38410a650347",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/character-pose@0.1/README.md",
+      "bytes": 6481,
+      "sha256": "9df8257dd7755798b1b0fc24de4c7bfdc6e11ffd0fe641885d737a0ca675bfa9",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/collision@0.1/module.toml",
+      "bytes": 1099,
+      "sha256": "d5a25916d7cb7c96e13ce8a1c44c8bccdfc2aa20cb825395adf7ceb457c28eae",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/collision@0.1/README.md",
+      "bytes": 9950,
+      "sha256": "4486b3f5c40ec51197f007f2182fc93fa626db390f22cf82878879b366aff794",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/combat-clock@0.1/main.luau",
+      "bytes": 1122,
+      "sha256": "c3dcacf6d702c675910507e25802ec6e2e9c68fc753bea42774a9a04d820d85b",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/combat-clock@0.1/module.toml",
+      "bytes": 678,
+      "sha256": "31d96073e902ed6ff55365c2beecf1fcbd4beb080ecaacf415627f2ffe083534",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/combat-clock@0.1/README.md",
+      "bytes": 1848,
+      "sha256": "5868005deab5861e36769e83f0fefd82aae106ac8fd5b5289396b7cf001320d4",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/companion@0.3/module.toml",
+      "bytes": 1406,
+      "sha256": "f46bde882e8c67790397b55dd14351039d8a2ec7ae0d5f5a56c18c34e22e63ab",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/companion@0.3/README.md",
+      "bytes": 28924,
+      "sha256": "a3b7d99f3487facb22b3017294f1ba2388420f76c57a7c7ab7cf0ef8fee2eb00",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/companion@0.3/web/companion.css",
+      "bytes": 37624,
+      "sha256": "2fd7c49ed4239007f261a2212b73d3df89ac04036d4edf135def305ffc4700ce",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/companion@0.3/web/companion.js",
+      "bytes": 35554,
+      "sha256": "b5d862621d1360fda9eb71a66c55595ca0abf31bbd3fc758bb9ef2d28c316e85",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/companion@0.3/web/index.html",
+      "bytes": 1164,
+      "sha256": "7b76ecf66a36951d2a8d03e7bef0e244413ee53f1727c878f7fd3153842bdc09",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/companion@0.3/web/ink.css",
+      "bytes": 783,
+      "sha256": "cb6084901c5ab099bf44d08fa02d06df49c4f4e33e996bacca7d28c04ca4c82a",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/companion@0.3/web/ink.js",
+      "bytes": 12808,
+      "sha256": "ce55ec2651fe87e85e38f2aab1d7f9b2f2af50cae7e1a4d5a815c2d2c2300b39",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/contraption@0.1/main.luau",
+      "bytes": 23511,
+      "sha256": "2570839f7e1865461a664370b781bac766ff31b6d3b8746b6e7f891d2a62840d",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/contraption@0.1/module.toml",
+      "bytes": 673,
+      "sha256": "3130819659ab7092306701953dcb80551d2807ba57f5b1d4aa575ba12c886e19",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/contraption@0.1/README.md",
+      "bytes": 10087,
+      "sha256": "6ef1e460c1738d9125f2f3ad84d389124a1a4266dad3015c6e1946c73d9c0f44",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/deform@0.1/main.luau",
+      "bytes": 5006,
+      "sha256": "7e9d9ce36a816c680ee01171a3e5d0d0c1a3af616e3b5326f0965552ea10873c",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/deform@0.1/module.toml",
+      "bytes": 660,
+      "sha256": "d32c2304aea4e3618c48cac2c54d909bff2dbacfc7d9d2d481bdcd934c695138",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/deform@0.1/README.md",
+      "bytes": 3283,
+      "sha256": "e36fdf14bbaa120e06d5c8e1d0f7b52099ec411bee675b8d9f26adad0317e539",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/effect-batch@0.1/module.toml",
+      "bytes": 483,
+      "sha256": "c93c19f6a69b1f6f57c0c2c3dfa932b9ac83f0a0d5cfaa3ac6a7aaff1a774163",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/effect-batch@0.1/README.md",
+      "bytes": 1213,
+      "sha256": "b7f40620732bf01650a8611408009f4ad174455ba3885a2b6221a53d79558fdb",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/emission@0.1/main.luau",
+      "bytes": 2471,
+      "sha256": "1fd7b7cf8c4c348e62ad31acb65039d51b24f12db4d6e4e7c824f4a0f86256de",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/emission@0.1/module.toml",
+      "bytes": 819,
+      "sha256": "d1afb7b5caadcd229ae84792f8d2c6e641715cf379f2e2ff7b7bfd4b81db3be0",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/emission@0.1/README.md",
+      "bytes": 1392,
+      "sha256": "c0abdab7367329a1583c228b68f99297b0a546c886769210046d8cfbe32bcb8c",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/gameplay-effects@0.1/main.luau",
+      "bytes": 12607,
+      "sha256": "2ca692c3e5f8b76f9e8259d9b6971c4dcf079516d57b53adfb6e7ab38d8eaa75",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/gameplay-effects@0.1/module.toml",
+      "bytes": 796,
+      "sha256": "42f0f07d0b49b7ca958bd6ae695e01ac21c8733534cb29547aee658389b5c5f6",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/gameplay-effects@0.1/README.md",
+      "bytes": 5382,
+      "sha256": "6b3f2bd46975d1e767f499551ad568970a2bb142489f716780744dcc5cdb2d96",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/geometry@0.1/module.toml",
+      "bytes": 722,
+      "sha256": "09cb914e8d1931a0b5602b81d01c309b76acda8527faad720e69a42be6d35594",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/geometry@0.1/README.md",
+      "bytes": 1073,
+      "sha256": "fb2335938b0143e8406e277cb1d8e2af8bebacc6671de570ec9f67ece6f995ef",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/image-similarity@0.2/module.toml",
+      "bytes": 467,
+      "sha256": "d7688f82ca6833b0860ca8b0e7ceeccc29952a8dadbe5ce544880946e6dccfc1",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/image-similarity@0.2/README.md",
+      "bytes": 1962,
+      "sha256": "7191c06634dbc68c96f1a4d7bb6afa80f23597b8272e0d86288a1077789186b0",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/kinematic@0.1/main.luau",
+      "bytes": 3816,
+      "sha256": "185a79bd0e0a3a474ffcab1fd9a04b42d7c60a202148ba030a52c519c38146d1",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/kinematic@0.1/module.toml",
+      "bytes": 878,
+      "sha256": "1f3794cdccfe2954080e4de1af90fbcad766863074fc1c6024248ac81093c427",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/kinematic@0.1/README.md",
+      "bytes": 2735,
+      "sha256": "0cb9b46753f84ad8044a74caa0cf27b8d73089226e4df183bd41c342a98147ab",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/kitbag@0.1/main.luau",
+      "bytes": 2221,
+      "sha256": "1b2e7b2527ad4c6f1b9ab54180300e7a64975f74fb539b12e22a13bfe0f98ace",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/kitbag@0.1/module.toml",
+      "bytes": 644,
+      "sha256": "622cf4d5afe5473ae02a714d41da46b7c1ffab78943e971d8b08b3631aef3243",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/kitbag@0.1/README.md",
+      "bytes": 1141,
+      "sha256": "369a75fa1f1cba80bc584ea9e9ab837339f08d3331fe2e5bf2e97725b0d69460",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/level-regions@0.1/main.luau",
+      "bytes": 2499,
+      "sha256": "3779c45bf79a3be98acfc02f14568754f2acee7b2cb3cbed74d96364455751e4",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/level-regions@0.1/module.toml",
+      "bytes": 623,
+      "sha256": "204c2037c1961b4b004f0909538e1ada4a2b56d78e953b2464fc81e572852c7f",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/level-regions@0.1/README.md",
+      "bytes": 1091,
+      "sha256": "6a867c32d6826dc41ca2250f6980c9210e884e469f5d9bfb7435bcebf4666f03",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/lobby@0.1/main.luau",
+      "bytes": 2821,
+      "sha256": "c83c5625796e4956b54974494e2b7ec47c013b5ba228daa1c928d3248a60ff78",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/lobby@0.1/module.toml",
+      "bytes": 493,
+      "sha256": "3a782a880b8db32dcd63cf7312a4584e465f8d6ae8fcd5cc21a950ccfca88914",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/lobby@0.1/README.md",
+      "bytes": 1487,
+      "sha256": "15203bb59d82f5efc046ce94b7f2aca3245da0043268565952eb45a820e38eb8",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/math@0.1/main.luau",
+      "bytes": 361,
+      "sha256": "210dc53092355c587995aa180592aec8e164ca7f61094652167167630c09d9c3",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/math@0.1/module.toml",
+      "bytes": 389,
+      "sha256": "061075e54ba026ba857d4da81f63bcd288c198ba66062149b14b79d69ce27336",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/math@0.1/README.md",
+      "bytes": 447,
+      "sha256": "560e246ed11c9834b29e100d83a133dd45b87972da7b4184af71ebe045cdd9d5",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/motion@0.1/main.luau",
+      "bytes": 20050,
+      "sha256": "303bcfbd92ae1ad4d525d8ba16a6552baf40e991f5755b87887dd7df09fb8794",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/motion@0.1/module.toml",
+      "bytes": 2099,
+      "sha256": "90d1d71ad095fd6328da1ef3ff594fd4138a223588bd38a2a41aa39e66b5486f",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/motion@0.1/README.md",
+      "bytes": 11019,
+      "sha256": "0a9873cdb25ec20fc37ee7ed1c32dc5e326dd035b136000a95bb2585a0ba26ad",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/music-library@0.1/module.toml",
+      "bytes": 579,
+      "sha256": "d4843337bb2a196a772de00dbe00c9539e742936b0ab910c5f2c9d3f0508214d",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/music-library@0.1/README.md",
+      "bytes": 5483,
+      "sha256": "05da7a0f658d239427d70248c4d7838b4f3b8d70bbe52e981726dc65c841522b",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/paint-canvas@0.1/module.toml",
+      "bytes": 1090,
+      "sha256": "2cbc163ce408acae7936be075503bf0c7c5d14c7deff67bec6cfae78ac8208d3",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/paint-canvas@0.1/README.md",
+      "bytes": 2734,
+      "sha256": "34f84adf8c260222a95707854e86cb4be0c09c5e1f71c7244aad1b78d3c492b5",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/paint-stream@0.1/main.luau",
+      "bytes": 4270,
+      "sha256": "0402dbf2bb333306c4342513326f04caad31cfd8508265474b6b42e76da654cf",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/paint-stream@0.1/module.toml",
+      "bytes": 518,
+      "sha256": "a7a68824a1d74fde6f32445acf1a2a5195701e58d12c9919e446a60bbee9990e",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/paint-stream@0.1/README.md",
+      "bytes": 1294,
+      "sha256": "050701dfcc3ca99ab8a1ceb5c4bd373b83fd842aa87da50f80a5c154fcce3df0",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/party@0.1/main.luau",
+      "bytes": 7460,
+      "sha256": "e848f1a5c15cc20941b32c280834e359079eecac24566333d31756b2a222de30",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/party@0.1/module.toml",
+      "bytes": 879,
+      "sha256": "c027c348b88b521cb3bccca193c026d48ac1bd5642393f754346ff6fddcaa1c6",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/party@0.1/README.md",
+      "bytes": 2333,
+      "sha256": "80aa5d93ad4627a1d6f8f81e10e945b1c924c12d6a0863a8bd69b8ef772aa6f1",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/perspective@0.1/main.luau",
+      "bytes": 8210,
+      "sha256": "c96b409b5adf063bdb346628ebe9fec6ca1546fd2303fbf44d9ba386f1235fcc",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/perspective@0.1/module.toml",
+      "bytes": 998,
+      "sha256": "0cdcc2ecc5a8f8626f641287e2cc831e2f1983c917406a62d1dcbda69bf2bdda",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/perspective@0.1/README.md",
+      "bytes": 3775,
+      "sha256": "37f26b820824620d4cc8729cfd31b669387d28069e0101cb5b987fac2b7632aa",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/physical-character@0.2/main.luau",
+      "bytes": 6181,
+      "sha256": "4cfb46336e5711e0d41ec8da20e01440f33f96da7e9fcf45db3535e0ca729395",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/physical-character@0.2/module.toml",
+      "bytes": 1113,
+      "sha256": "2727e0fee297994223d9a6b210534bbf3030b4678aceaf85d56ee7e9d6835859",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/physical-character@0.2/README.md",
+      "bytes": 4843,
+      "sha256": "41a76a6a12d3f7c4228a8486f3c89b30b7cc49a1d4e73570cd15055999d136ca",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/physics-3d@0.3/module.toml",
+      "bytes": 2460,
+      "sha256": "058ff6136d38dab1ae160842c769cb638c04cf8f1ec753a1bbca1679430d0b59",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/physics-3d@0.3/README.md",
+      "bytes": 4832,
+      "sha256": "6708b3ef32126f6d86bd0d35679b49dfc89dda10a7914b108026609dd067a399",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/physics-scene@0.1/main.luau",
+      "bytes": 6639,
+      "sha256": "bf291c0418bdbf2d323c1eb66fef926a30e7f56004e4ac76d5ca19f932d23dbf",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/physics-scene@0.1/module.toml",
+      "bytes": 805,
+      "sha256": "527f0a732ef03aaddd8ef593c767a5b6d7348521abd6947f9974c4d554b98e62",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/physics-scene@0.1/README.md",
+      "bytes": 1982,
+      "sha256": "5cfd6afd4923a2af40184487618fd3980ac02197b6da350fa1e0b7e4985c443d",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/physics@0.3/module.toml",
+      "bytes": 1545,
+      "sha256": "2689551565080502345e9015692eec6e116213dd8b6d6be13a0f0a08fa82344a",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/physics@0.3/README.md",
+      "bytes": 2947,
+      "sha256": "0586028901c659dc099773fdd45dc02a4d0787bebccf0bb0840de551f9e03bd2",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/pocket@1.0/module.toml",
+      "bytes": 1402,
+      "sha256": "1f03601a9e1d773bf15eacef7ce77f089825ee3dd5ecaefd591cde656135621b",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/pocket@1.0/README.md",
+      "bytes": 776,
+      "sha256": "30e448a2783052107c37b02c160bebc2dfa92cf7f17ebd5f31ddb6d0d6e34ac5",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/pose-kit@0.1/main.luau",
+      "bytes": 15191,
+      "sha256": "b3279c1fc4b39e39e8a84e58a8ecb8752056e9eae10d49eea153e8059b8d95d8",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/pose-kit@0.1/module.toml",
+      "bytes": 682,
+      "sha256": "f85ab61ecd847b343cbc8d2b5f9702ec092e6154d3d00142122da786838e0c40",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/pose-kit@0.1/README.md",
+      "bytes": 5365,
+      "sha256": "aa2db0c7a27ea92b056f3a68e080d92528b51d797f86add2b47c429fb8cd44c0",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/pose-snapshot@0.1/module.toml",
+      "bytes": 383,
+      "sha256": "08b71c06ab625e4848b7ee6d730af910d59a58efaf2636a38a22fdcae700444b",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/pose-snapshot@0.1/README.md",
+      "bytes": 1660,
+      "sha256": "ae69edb5f0a3a5bd7cf69225ae99603739ef19e92cf0b261769bf58fcf738e88",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/progress@0.1/main.luau",
+      "bytes": 3567,
+      "sha256": "29215a3cdf25524573d2d304cac478bf594fa0e3ee569818e306f1c2aee7f33e",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/progress@0.1/module.toml",
+      "bytes": 948,
+      "sha256": "1d9e96f3414bdb9b662a196e367c34b2b2d0f93344b724f80824d78694f9d46f",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/progress@0.1/README.md",
+      "bytes": 1403,
+      "sha256": "3f8aa500fcc52ab3a93163231dc708cc46722b0c84c40bacf34452532f6a0dc8",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/rhythm-chart@0.1/main.luau",
+      "bytes": 15858,
+      "sha256": "779aa7bbc7b8ca7f6e6d768ebe26b1359fe559d772fe9341ce7e315a25983d8d",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/rhythm-chart@0.1/module.toml",
+      "bytes": 518,
+      "sha256": "83139b8ad43118e3b0ab368cb9ec9f1405b3ca725303855993abe7d2f43edbe0",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/rhythm-chart@0.1/README.md",
+      "bytes": 2997,
+      "sha256": "9569f8fe0d0484e6e0b30ac4c03f530c6191d6262ec282eb7d2b8823bacbf3a6",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/rhythm-timing@0.1/module.toml",
+      "bytes": 743,
+      "sha256": "18be3c1cc95f7d8599c058876a106ab3223bff7d1419ccc3dafbbf55c5f74248",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/rhythm-timing@0.1/README.md",
+      "bytes": 4278,
+      "sha256": "55801da43723d65033b7d7f74ee91b355a9207a604ae9fb69620b77172839d79",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/rig@0.2/main.luau",
+      "bytes": 13623,
+      "sha256": "76ecb9b500e79ccc3cf2ea4f4719898f6d289b66a8a7435d42e8d640578eb97e",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/rig@0.2/module.toml",
+      "bytes": 1088,
+      "sha256": "a24b3d225ee060f1e461e8a97e2c7ae27e07e5fe590f145dce54c87e098f3953",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/rig@0.2/README.md",
+      "bytes": 4208,
+      "sha256": "25fb4948e90965929aa127844da6b62dbc7f8bc5f67e749a74b4d8f8c3a35093",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/session-link@0.1/module.toml",
+      "bytes": 291,
+      "sha256": "c1dddcbece9243561daa2cbe0e13ac28e05c8f73ab766e73061330f1fb869bc5",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/session-link@0.1/README.md",
+      "bytes": 1565,
+      "sha256": "fde983c84ede87af31eaad22e9b4f9a53838f68d56834bcf95c04ad4390c2a43",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-assembly@0.1/module.toml",
+      "bytes": 765,
+      "sha256": "4e9d5b5d474033755b9ea82206e51d7393367c7cdb56a703742637554f01df87",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-assembly@0.1/README.md",
+      "bytes": 4386,
+      "sha256": "eae2a2aa6e55fd5a8fe3412fd03ca6c27135920a58ceedd262837303097c8960",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-builder@0.1/main.luau",
+      "bytes": 9299,
+      "sha256": "1d72b6819768f764fd5c57ecf6aa315a72c9f45915be2b2c9e866736b77d1c9b",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-builder@0.1/module.toml",
+      "bytes": 2025,
+      "sha256": "5c721f2b4ee2b8737815e837ea4614f8b956a287ba5efb2c3648eb5fd172aaed",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-builder@0.1/README.md",
+      "bytes": 7833,
+      "sha256": "8146b7f8602a9343fece0bb5161da476a41b7937067dbe447f67f1170bd04ed4",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-character@0.2/main.luau",
+      "bytes": 7730,
+      "sha256": "621fc2cf731d002c0740c30eab27bcac297ba7c8ef248f7651895078acdfe3a0",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-character@0.2/module.toml",
+      "bytes": 989,
+      "sha256": "4ebe7335668a120b72beb8b91024cbb3f7dc30e2beb423602135975b5340b3cf",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-character@0.2/README.md",
+      "bytes": 4564,
+      "sha256": "b28af937be944e12add2a7935cfc79bc111a230b2425cdd08f728f1ca99732a2",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-construction@0.1/module.toml",
+      "bytes": 680,
+      "sha256": "ff9a2a5e029815e66665da01455324da6524cd453da502794cb6d33ec302bf58",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-construction@0.1/README.md",
+      "bytes": 3328,
+      "sha256": "b9516b2f8527389e1b686c35e61ceb90972e1634e739166769d9c0f6163176fb",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-deform@0.1/main.luau",
+      "bytes": 6253,
+      "sha256": "ec02274981129f82b0f60f9464d3f2ab60b2a8ad7eb660c10e1c33947dbc9c3f",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-deform@0.1/module.toml",
+      "bytes": 585,
+      "sha256": "7ff037e3bc8ab9f5ead26463ca8a27a8583b69c95c92f8ee142eef1bf98174fe",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-deform@0.1/README.md",
+      "bytes": 2265,
+      "sha256": "826d8397f3ee72ef913b12cf2ecb704e711f05b63dcd0d352bf9aeea297e47e8",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-fibre@0.1/module.toml",
+      "bytes": 353,
+      "sha256": "fe728dcb68438263cec147fe1c863020a6810d6390b9551e63485cf4284693f6",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-fibre@0.1/README.md",
+      "bytes": 3702,
+      "sha256": "57243799b23b8a34f944a4d259d92df5aa4f1591e884f15057d8a4009bfc5139",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-film@0.1/module.toml",
+      "bytes": 469,
+      "sha256": "e7670eda2444b7a5dd21e857e13bcdc0fb2d9163244b4f8894769a2a444fd77f",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-film@0.1/README.md",
+      "bytes": 3482,
+      "sha256": "4145fe2e945d49862b435c07242a486857ceff8fcf537e7b83d900cb807288f5",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-framing@0.1/main.luau",
+      "bytes": 2152,
+      "sha256": "881f388ad1b9ef3aa226cddae30a7698c2dbede476a95d75271f96552edb3c5f",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-framing@0.1/module.toml",
+      "bytes": 442,
+      "sha256": "5cc9e81c7a191da09ad2e73ae91ec75ccbd145ef0874a879d6d50611d9db6746",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-framing@0.1/README.md",
+      "bytes": 2434,
+      "sha256": "c4d64d3fb46d294c7e9628077f593cb86ad84cce91ae9b8cccf9062024f33fd2",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-ink@0.1/module.toml",
+      "bytes": 322,
+      "sha256": "d84ead97ca8493eebb3898f0ff45d5069b0ea17adc57a0226ddafa0effd21c75",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-ink@0.1/README.md",
+      "bytes": 2692,
+      "sha256": "a4955d56b1e6421f1f77bfab4f4737cd10efc512eb39a7b4eb4808318b38bbae",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-material@0.4/module.toml",
+      "bytes": 970,
+      "sha256": "5356b822d029bbb4633b78f742f8d31465528f39ff222b932e098497e90cc22c",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-material@0.4/README.md",
+      "bytes": 8214,
+      "sha256": "0211ab8467590f117fa70a5e6c7b169bf2ebf52f04e32d7ffeb976f60d5f9a90",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-optics@0.1/module.toml",
+      "bytes": 609,
+      "sha256": "5b964a65230fd42586bd901fcec8bb66537f79bb2e147e0deebb02aa71974baf",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-optics@0.1/README.md",
+      "bytes": 7024,
+      "sha256": "c89b5138539483f81771056d8c290e3794d1e0f282469c9096dc538e76d0b21b",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-path@0.1/main.luau",
+      "bytes": 7703,
+      "sha256": "7caeb8bb590bd0ff2058b3da0939a28b091f18ac4da55200ea3e5ad852861a10",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-path@0.1/module.toml",
+      "bytes": 526,
+      "sha256": "a447b48d2359e0e3c391927589ac2dd072d7e475e7aae4f0892d1818d61185a2",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-path@0.1/README.md",
+      "bytes": 1985,
+      "sha256": "fe12bce3d67adb880f696bd9e59e0c7cfafc764546d64887f13b253f767cb019",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-placements@0.1/module.toml",
+      "bytes": 568,
+      "sha256": "a4bbecc9294a0d961cf264eaf9ccfe3da23d33322f2b66c9d023d92a88ab0995",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-placements@0.1/README.md",
+      "bytes": 4259,
+      "sha256": "bc352fb5afc699118e0eab1429c763aae7e3af0dd23b3335e07aed67547ce6cd",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-render@0.8/module.toml",
+      "bytes": 2215,
+      "sha256": "0c1f2e8812dd4a18b6a2c68fdd624a458abd1146a9b680281c911dc291414110",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-render@0.8/README.md",
+      "bytes": 7738,
+      "sha256": "6c91aae996d923f9ea261bc737fee177cae284534349527c16a493ecc98756ce",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-scene@0.5/module.toml",
+      "bytes": 1719,
+      "sha256": "be94b19a308ed3f14e547dce0b6e314276d6cbef860953c8ed1c98726e6eb032",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-scene@0.5/README.md",
+      "bytes": 6789,
+      "sha256": "3745f7b39033d2f4b954eb2e98a274ebe036e70ece4281ac554e7659a225da3d",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-surface@0.1/main.luau",
+      "bytes": 24259,
+      "sha256": "b9e0878be891de28c0d8be378519dfa28e9f8b08a7df17ba12e2a11a45624d36",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-surface@0.1/module.toml",
+      "bytes": 1132,
+      "sha256": "e4a97025c6f1bff746be2481fc585f77c4fd5d5c0e24b9e9680c65232c43e6b1",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-surface@0.1/README.md",
+      "bytes": 1687,
+      "sha256": "f0a853a06c32ffa9f49db079839364da06cc37e5beeb6c003dc2b2448fa50d2e",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial-variation@0.1/module.toml",
+      "bytes": 443,
+      "sha256": "88416e9994c730b28daae90d719f46ba83c51bdda0b9fac031e33f9283b04a50",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial-variation@0.1/README.md",
+      "bytes": 2498,
+      "sha256": "eb59b52ec4d17370aee9ace478f3049a558fafd0637c00e6262fbb7d99ac22cd",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/spatial@0.2/main.luau",
+      "bytes": 3181,
+      "sha256": "476a638392d7d204fb2de70f5856eef312b5f854b9546e9aee814feca34d6f1c",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial@0.2/module.toml",
+      "bytes": 438,
+      "sha256": "32795ebd58010a80188f3ec9ef0d5bfe39b08525a8c5c48e3a1c66afe15ea330",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/spatial@0.2/README.md",
+      "bytes": 743,
+      "sha256": "3427325b9d430e9c8598854ef5745adfdd49be038e3670825e4c36f2c5af5b1c",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/studio-gameplay@0.4/main.luau",
+      "bytes": 103348,
+      "sha256": "cfd32a42912583ec37919bbaa46196ff722c6405186974b1701cececaa75d52f",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/studio-gameplay@0.4/module.toml",
+      "bytes": 415,
+      "sha256": "5a0b02ed3cf839011ac91338fbf2a44b1fadc2c79a5a764ce5c30e5455523a64",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/studio-gameplay@0.4/README.md",
+      "bytes": 478,
+      "sha256": "6ec896d70f9b5261dbf1ea42f54784926abb4d566d4b28674d9fb68110da67fb",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/topdown@0.1/main.luau",
+      "bytes": 1875,
+      "sha256": "571e0aeeb571ba1758971b066526a25ad0bb0e66c38c302d82f34a6aed0f9bfa",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/topdown@0.1/module.toml",
+      "bytes": 488,
+      "sha256": "8ee96b8f3b2039fcfaf487363673d3ec26e1eaa2174e304679ef6a48048b0b23",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/topdown@0.1/README.md",
+      "bytes": 1338,
+      "sha256": "62d5a20ee1bbdd0ae19e5c69fa67eabd9f6f902b0a7fff80f3f6f9f28a0df427",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/vector-assembly@0.1/module.toml",
+      "bytes": 499,
+      "sha256": "944eacdb8563ebacc675fb9a6de4fe14b1f62dc818283a4932cc0296b9077403",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/vector-assembly@0.1/README.md",
+      "bytes": 3307,
+      "sha256": "f6923c7fa836ab5f6b1fe677d5296fde63f49e403477c1c17588161feb0205e9",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/view-capture@0.1/module.toml",
+      "bytes": 346,
+      "sha256": "741e5517cfa19e1897e7e89877bab4b428ee9cc3b21f72ab2e0e5d4fcdb371a4",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/view-capture@0.1/README.md",
+      "bytes": 1066,
+      "sha256": "5254e6ced6ed28760883374b72b633a9c6f73f2175b7af9a4258a6e7e05a1d89",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/visual-effects@0.1/main.luau",
+      "bytes": 22857,
+      "sha256": "48783afd66a3db2a40e4e5e6da29ee77752bdff1cdf889f1e360c7660f0f6174",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/visual-effects@0.1/module.toml",
+      "bytes": 1518,
+      "sha256": "e24063079d5fad47a2827f38887d3f7afca3a0196f1c3c47fdea41a2017025d1",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/visual-effects@0.1/README.md",
+      "bytes": 10213,
+      "sha256": "280e3ae1e9b62ec71edd7d239557f2ac2aa1cc5d33bdde71f8b0c005db550234",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/voxel-world@0.1/module.toml",
+      "bytes": 2036,
+      "sha256": "69e983e34398635745c8517000bed0deeaa9cdf50a7f34ac1fe6acd8ad001b8a",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/voxel-world@0.1/README.md",
+      "bytes": 12213,
+      "sha256": "6db81971715308b330956e7f352d5312eedebb19d9ebbd6a197e72ae3037859f",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/world-geography@0.1/module.toml",
+      "bytes": 773,
+      "sha256": "a6ce0ccb26506324f898aa8bdfbe44c64f49cead81d22d362e5cc8e4b01f35d3",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/world-geography@0.1/README.md",
+      "bytes": 4991,
+      "sha256": "ac2e77e9d18cba1308a543e41e4be829dbd188018ced3a1e8976a71f8799150a",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/world-hydraulics@0.1/module.toml",
+      "bytes": 1712,
+      "sha256": "e6a131ba24882712e0bac22e99af8c8ebfd1438870b7aa2dfa6bcb885b2997ce",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/world-hydraulics@0.1/README.md",
+      "bytes": 5809,
+      "sha256": "f1f51e350b2f54ddfb99109f1e9fd37b1d91a4e63e86e36e41e3a5ef037af85a",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "capabilities/world-stream@0.1/module.toml",
+      "bytes": 1836,
+      "sha256": "7a5bbdadb510aef4bca9cacbf9ed6b419c73d7b0f755fb126b5429180c8e9c30",
+      "scope": "MIT"
+    },
+    {
+      "path": "capabilities/world-stream@0.1/README.md",
+      "bytes": 2489,
+      "sha256": "f280d6cb1f48d83ec2646df0045b9a776a88130ddcc7e2d26a9676f293427db0",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "CAPABILITIES.md",
+      "bytes": 15274,
+      "sha256": "2e3da74bb824cfea74a92dba3c40ee2acbaab13dec1fe3fc78df7442201c054d",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 844,
+      "sha256": "0735427368502bb22ff741717823708bb1f75e84956122eaa53079448f0b32f9",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "development/ashcombe/game.vxl.toml",
+      "bytes": 1045,
+      "sha256": "7442cac19c511d1cf16daa5a887446724e17ecde05c34fe3820bbd1ad62965f2",
+      "scope": "MIT"
+    },
+    {
+      "path": "development/ashcombe/main.luau",
+      "bytes": 2653,
+      "sha256": "243cc8ef1fcb0ddaf6215bb74886408806d7ae93aeadb1f603b5f554fb970e64",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "development/ashcombe/README.md",
+      "bytes": 2093,
+      "sha256": "0f879e520ebf10d6c9c5f3a384e07c17e8c34a2592b978fbd3d3236fa984ead4",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "development/ashcombe/Room.json",
+      "bytes": 59,
+      "sha256": "3a82c75c4e57c79660828a8d7e53e4759435102494b801b09a111b12807c89a1",
+      "scope": "MIT"
+    },
+    {
+      "path": "development/ashcombe/room.luau",
+      "bytes": 11645,
+      "sha256": "6a47b3a8400ec6205414f50f64b03b86bde36f796600ab300a4ef9066298c561",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "development/atlas-hair-portrait/game.vxl.toml",
+      "bytes": 2746,
+      "sha256": "fcbd971299957433f074bcf6e3989dc29d664f0b896a25479419a78daf85a624",
+      "scope": "MIT"
+    },
+    {
+      "path": "development/atlas-hair-portrait/main.luau",
+      "bytes": 1638,
+      "sha256": "1749a3fbff234c64136362acfe121b9a5f18c489a47afa4bae6008fd9801b7bb",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "development/atlas-hair-portrait/subject.luau",
+      "bytes": 991,
+      "sha256": "5dae42bcacc90b4ab157fe94c87c0823ca423f5b9957702e6a811daf36f0c5a0",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "development/atlas-starter/game.vxl.toml",
+      "bytes": 1633,
+      "sha256": "109a27cd94bb1d3da1a65c205756fbf3d74661f52de80241a6ad30d956644cdf",
+      "scope": "MIT"
+    },
+    {
+      "path": "development/atlas-starter/main.luau",
+      "bytes": 1454,
+      "sha256": "6c0589bc7cacd52025f561146fb997b192c422e4ad2a39bcd0b196ee78ae4b0a",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "development/atlas-starter/starter.json",
+      "bytes": 768,
+      "sha256": "330270676ffc79ca29e2c6bd69e535e36df7192c67650eccbdaf819ee75cccf6",
+      "scope": "MIT"
+    },
+    {
+      "path": "docs/ASSET_CREATION.md",
+      "bytes": 14831,
+      "sha256": "fc70e527c13d3c491c34c59a04114080ba6694a37561220d35cc4d68cfae45e6",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/BAKER.md",
+      "bytes": 4964,
+      "sha256": "d38b240d3acab55788e46459cc0ea0b76dc49c0f615d7d10e3a9abc4b65b7aa1",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/catalogue.json",
+      "bytes": 65492,
+      "sha256": "eb922c4228d815535d54755edcd1a0902aa228265da675b875a7e2aac742e3a2",
+      "scope": "MIT interface data + CC-BY-4.0 descriptive prose"
+    },
+    {
+      "path": "docs/CONTROL.md",
+      "bytes": 15571,
+      "sha256": "5c8a795a99780db39ac6d6274a65d0bc33a379b7bd1368eb156159f329b81929",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/DISTRIBUTION.md",
+      "bytes": 2301,
+      "sha256": "5815f29c23bc0ae25f2cc5d434a9529eaa1ca57733da9f02e04a4ffd67f1402f",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/EFFICIENT_ASSET_AUTHORING.md",
+      "bytes": 8391,
+      "sha256": "3639c188f3d396fc26ed8c9f9077693aa61ef22c294b5f58601348e83d181e61",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/FOUNDATION.md",
+      "bytes": 3129,
+      "sha256": "29be1484d490e5f9000e9e5e8c989079ca87e65ac7bb364cfad53ef644811fef",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/GAME_CREATION.md",
+      "bytes": 2048,
+      "sha256": "371a3be48695be5305b123b9516f52b5e3fbb520a46edc7e6fa2ce8fdbda1158",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/images/Ashcombe.png",
+      "bytes": 1591836,
+      "sha256": "62958af5a15db154f8ad7671dbde506a07a86707e3316a97cf0d9392685e9037",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "docs/images/Lineup.png",
+      "bytes": 469617,
+      "sha256": "7299bec24be77de140dca18b3e02b385877b828acb546709b2888dcd1d7e8101",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "docs/images/Platter.png",
+      "bytes": 787271,
+      "sha256": "e8e69386f21bf4e329c860048cfa3cc71acc6ce80cab12add7abd6c78bc26b20",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "docs/luau.d.luau",
+      "bytes": 133740,
+      "sha256": "354caf2e8104b293fce60980f1e40560ebf2b8b6b81a9019d57e282c3b1567aa",
+      "scope": "MIT"
+    },
+    {
+      "path": "docs/LUAU.md",
+      "bytes": 21747,
+      "sha256": "9f9727d357f05ad66dbf92222d1d7362ca382fe9428d69fdaa33b83913eb87fa",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/MESH_INSPECTION.md",
+      "bytes": 9056,
+      "sha256": "7966b4722aff6ba7b1d633e61b859957398fd022e8ae0bdb25cc86e2b2be6c43",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/MOTION.md",
+      "bytes": 8559,
+      "sha256": "7540921928e5fa52c8c1ead0304594c83939adece06359e165db366abdcb8399",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/PAGING.md",
+      "bytes": 7465,
+      "sha256": "a27b686ca81cfe52fa3abad894f01884216e5c007437385d0523d3841ace61f1",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/PRECISION.md",
+      "bytes": 7346,
+      "sha256": "e835ef539ca33d73d98212bae7b93ab5ee740447c708fa060af63320e18afa2d",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/PRECISION_INTEGRATION.md",
+      "bytes": 1677,
+      "sha256": "cf74e188afa1a852cac76c7ee27f6efd0ddf0e82c42cc9b9ee7f7048e049ee47",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/PREPARED_ASSETS.md",
+      "bytes": 2593,
+      "sha256": "ce84612b03cba79d499f80314507cbca0f38a6ae6549054dfd17d3602bad34b2",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/PRODUCTION.md",
+      "bytes": 8992,
+      "sha256": "bccd7d4432dde92ab75fcd202f75d07a0710416f31c10277c43e13b307e32c6b",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/PROFILES.md",
+      "bytes": 4540,
+      "sha256": "3a32aa770bf20b5efbeb951a31c37cbbf07f51a0385bbc54fcefd9d89b7fcb43",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 2021,
+      "sha256": "10112aa6848c3a1466d67f2706061ffe01d51db1116be246af1dd15cd539f758",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/RESOURCES.md",
+      "bytes": 15791,
+      "sha256": "61d58f6ac20810f1612fa29710eae9eeda1b6b4b5c2d681970d4802bbe5ad3cd",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/STREAMING.md",
+      "bytes": 11618,
+      "sha256": "ac0cbb625923c7cdfdbc0c0cefd93118bac566bb92f0e1c4fabbc431cf43dd2e",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "docs/WORLD.md",
+      "bytes": 2521,
+      "sha256": "23e2afce938ad540038dc6c0fe46419c05cf7a4000fe0535ebe05270ccb5a94f",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "games/bento-brawl/arena.luau",
+      "bytes": 9859,
+      "sha256": "8ddcd55ea1b07e50871dce09572c61aaf9d52c355b834df89f3dfc359189d7d2",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/bento-brawl/assets/chirp1.wav",
+      "bytes": 21164,
+      "sha256": "de9a26085666a3e0a25b02f7ed7d0596e21bae2ff440282bd7338ca22bfa5cae",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "games/bento-brawl/assets/chirp2.wav",
+      "bytes": 21164,
+      "sha256": "e1fc0852e80ee657332d6b4503d104d13d4b97d1e629086e88424369f840e920",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "games/bento-brawl/assets/chirp3.wav",
+      "bytes": 21164,
+      "sha256": "a3104f740a09a4cb1bd0e3205a75231c34603f11ddda22690941c4d2778c3537",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "games/bento-brawl/assets/chirp4.wav",
+      "bytes": 21164,
+      "sha256": "d7b3a1551cefc7001041dfcf891e0469c3bb98ac500da37d94d5e1bd98f94fef",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "games/bento-brawl/assets/clang.wav",
+      "bytes": 21164,
+      "sha256": "84922d8d71a628e34b1b779d75e28cdf1dffe2e94e46756862779b92f1fc2d14",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "games/bento-brawl/assets/express.wav",
+      "bytes": 2048044,
+      "sha256": "6a39089c43de3f46821f956efca25d914c0e70ff20d00a92d17a2c3356d36f25",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "games/bento-brawl/assets/flick.wav",
+      "bytes": 21164,
+      "sha256": "d6653504384ff5821b96fc6ada4b1529ed634919335b9f3151f66360b0bc5025",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "games/bento-brawl/assets/gong.wav",
+      "bytes": 58924,
+      "sha256": "9aed39d0061ee344ee80149af3073cf5dd7997e778351a27105f5f3ff76299c1",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "games/bento-brawl/assets/jet.wav",
+      "bytes": 21164,
+      "sha256": "5a169b585c986468981e706925860ef20505d9ebddc315e5c1b96c332045db64",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "games/bento-brawl/assets/out.wav",
+      "bytes": 58924,
+      "sha256": "8d28e9a74980405541476a1c4043678725f3a2e099ae8e38f3e196d2be8e05dc",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "games/bento-brawl/assets/pick.wav",
+      "bytes": 21164,
+      "sha256": "5338692483b2abb005b7acbddb26eeb0359e05b0061f298907ebc20f6120ba5d",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "games/bento-brawl/assets/serve.wav",
+      "bytes": 21164,
+      "sha256": "175fe84f1e75343ddb0fab640e0df1280c2c95361a42333c00a504636d6594c5",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "games/bento-brawl/assets/wallop.wav",
+      "bytes": 21164,
+      "sha256": "099957b969fc650f4b91fd7ad4e6c751fd3d54b59b6e24644f7ecd9fcc4ca297",
+      "scope": "CC-BY-4.0"
+    },
+    {
+      "path": "games/bento-brawl/audit.luau",
+      "bytes": 1622,
+      "sha256": "66ff462bd73287bac0ec7e9561a13efa3843ffe4c75273481c8866d9fb795f7c",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/bento-brawl/cast.luau",
+      "bytes": 870,
+      "sha256": "66c18eafb85e87f2408da4f8787c05cbe4fd814de2f476b3aa0699017170fb41",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/bento-brawl/effects.luau",
+      "bytes": 3322,
+      "sha256": "fb8b2b6b89a6c69c44b33d5a01f2b1fd86b98e1d3ec6f341d0caafe1651900da",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/bento-brawl/game.vxl.toml",
+      "bytes": 468,
+      "sha256": "8a429aece99553985a8735ec69792abfde63ab909ab27da96f99370c2aa0ae50",
+      "scope": "MIT"
+    },
+    {
+      "path": "games/bento-brawl/hud.luau",
+      "bytes": 4416,
+      "sha256": "82bf7a6f6d6551ccff26c4505a3000dcdb000667f25ab06f8d833ba0955f1326",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/bento-brawl/letter.luau",
+      "bytes": 3499,
+      "sha256": "88747cf121c23a7b0b4e1b5ed15ce888ff8525a7df64bfdd29990d5ce7a16dc1",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/bento-brawl/lobby.luau",
+      "bytes": 6352,
+      "sha256": "18893dcc1140e3945198ba507d969df7683263c8c2ec6044d484817ef4b9c57f",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/bento-brawl/main.luau",
+      "bytes": 3628,
+      "sha256": "3c8677a65008aeaa09f7f9f34bdbf3d00cece8cb4cefa98eca9c603c479eb0c3",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/bento-brawl/match.luau",
+      "bytes": 12815,
+      "sha256": "d149ccd477c2796085de40ba92da0eb3861c3fb8d86661447ba17c56d6fb29d2",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/bento-brawl/README.md",
+      "bytes": 5139,
+      "sha256": "a68ddeb078cfb0dcf48e245528843d9e58040b4d0b5b866cc29c939289b3df89",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "games/bento-brawl/robots.luau",
+      "bytes": 13343,
+      "sha256": "9e422e44030b25166eb261e0568023d6143468d607fb8ffb33561efd46c44645",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/bento-brawl/shop.luau",
+      "bytes": 1280,
+      "sha256": "e9790a697fe4c8200432daeaf6fd21b282af6f6a8ecce0b53a9f6e45c7f5bbe1",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/bento-brawl/sound.luau",
+      "bytes": 1648,
+      "sha256": "5534ec53613ffc4b12ac4d3512d426ed84b6fab940797994f356ec1384c81979",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/bento-brawl/synth.py",
+      "bytes": 3972,
+      "sha256": "aa5708d8c58680fc86b8918fdc30c78997ed29c64899e40e5874bb17077cd563",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/bento-brawl/tests/pair.json",
+      "bytes": 3407,
+      "sha256": "8b3ccf007d231bca676c5ebb506e2c65283524b1e8ef63f28611a46908829d09",
+      "scope": "MIT"
+    },
+    {
+      "path": "games/bento-brawl/tests/rematch.json",
+      "bytes": 3790,
+      "sha256": "5cc6467e58c75e28df608279677e3936bb3519dd6bb28097dc7454c91a1f7496",
+      "scope": "MIT"
+    },
+    {
+      "path": "games/bento-brawl/tests/ring.json",
+      "bytes": 4028,
+      "sha256": "a721b124bbf2dea26d470b8343b0c338e9b730ae2ae762ca98f416eb17638ecd",
+      "scope": "MIT"
+    },
+    {
+      "path": "games/bento-brawl/tests/showcase.json",
+      "bytes": 3615,
+      "sha256": "b98f3f69468f243d245ce2ac8b5142d00a421a8b95d7e6ba882ef335a03e22f8",
+      "scope": "MIT"
+    },
+    {
+      "path": "games/bento-brawl/view.luau",
+      "bytes": 2583,
+      "sha256": "290cadd8bd6086eb3f3eda43d7f5f1ae9031f5970cea964c14a35b85b20e6b8e",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/buoy/game.vxl.toml",
+      "bytes": 309,
+      "sha256": "6d9eca3c1d5fdd53391b9dd7496924a17658ad87d5b259c13bad4b93306ffe3b",
+      "scope": "MIT"
+    },
+    {
+      "path": "games/buoy/main.luau",
+      "bytes": 1413,
+      "sha256": "b57ce8650e17ae2653d25453c37e722f5d0e57bae690ed1b411f56867a14cfa2",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/buoy/timing.json",
+      "bytes": 585,
+      "sha256": "feb7882578fa0326bc9c21dfc5d2193236fdd1d1e91124df5fc3fb1f28bb5811",
+      "scope": "MIT"
+    },
+    {
+      "path": "games/lantern/actors.luau",
+      "bytes": 6184,
+      "sha256": "80ed0761697302df5d5091d620ef4e17d029fa058caa6c8b0c1be22f50225398",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/assets/general/architecture.luau",
+      "bytes": 5710,
+      "sha256": "830bdd1a31200578f9bbba287e6427837f0dc5aab2ae37b100172fbcdafc0877",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/assets/general/catalogue.luau",
+      "bytes": 8588,
+      "sha256": "23fe91f79dfc35689bacbf3ac2e3c71d6f1e1cf2b3349958337f8b8054336470",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/assets/general/construction.luau",
+      "bytes": 3893,
+      "sha256": "ba952d0fd83905821093de66b5066082a5501a063489f511f9f93ee2bea00440",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/assets/general/finishes.luau",
+      "bytes": 7754,
+      "sha256": "462d58bc8c35c351b0753ba7eda03e3523d768c424f57af734f4606e460c0c6e",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/assets/general/forms.luau",
+      "bytes": 5974,
+      "sha256": "a172e3ec3c72a32777ef88bd5f85983395c1a1730b6285de45038553c342f5fe",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/assets/general/furniture.luau",
+      "bytes": 5891,
+      "sha256": "83eede24e83cce80c16eab1fa178d12e1b7cb2bb41af52ed537a411cea2daa90",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/assets/general/mechanisms.luau",
+      "bytes": 3755,
+      "sha256": "be9b8cfa6cee4e53e0260a944f9f80956a9ba331b2a4ca0dba83b68aeb2d5298",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/assets/general/nature.luau",
+      "bytes": 2980,
+      "sha256": "9e821c9e5e4f626bc2bd6b1beca09110375524ea9e4917f2188f5dec41f6e6b3",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/assets/general/props.luau",
+      "bytes": 4151,
+      "sha256": "255680a78883b8c2d2650391096e04e03f7f2b7b3c723838877a19c9d2b571e5",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/assets/world.json",
+      "bytes": 202,
+      "sha256": "f2c996f648a65ab68c6b9816bb44f818365043b752cee35b23406820bb12199b",
+      "scope": "MIT"
+    },
+    {
+      "path": "games/lantern/crossing.luau",
+      "bytes": 5558,
+      "sha256": "af7a2041b64b7de2bc488c4cda2f440f859ac544479b83c2a90465e1956a1cbd",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/delivery.json",
+      "bytes": 1488,
+      "sha256": "4c2150793f9f5ee4ecf90b9d670968b883661e9455b07290a1eed8278ac5da43",
+      "scope": "MIT"
+    },
+    {
+      "path": "games/lantern/district.luau",
+      "bytes": 5506,
+      "sha256": "391486824291419ff32fc3a0276e6090e351a4facee5e201702e1d4af6d1db71",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/game.vxl.toml",
+      "bytes": 606,
+      "sha256": "85263b1bbbe8b9bb26cece15436bd526f03b6993d289158a3e0903a62fbee90b",
+      "scope": "MIT"
+    },
+    {
+      "path": "games/lantern/hud.luau",
+      "bytes": 1761,
+      "sha256": "aa336956342311f1932435aafc2aa19a6af9e67c863b7e0b53e19460d818509d",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/main.luau",
+      "bytes": 3876,
+      "sha256": "770dfc2182ea754b32f805d7ce42f954bcdaa317cb11172bc5a39d3b2afcba76",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/route.json",
+      "bytes": 48,
+      "sha256": "c2149a1607b359dd46f49f4b53d20cfe1115a5735cbea1cc0fbb7bee60e087b0",
+      "scope": "MIT"
+    },
+    {
+      "path": "games/lantern/town.py",
+      "bytes": 812,
+      "sha256": "eddd17fe3f3e6861752e1dd97505a293727f33243ecffd1057357c9391b25ed5",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "games/lantern/world.vxw",
+      "bytes": 1199650,
+      "sha256": "66af9501cba454a48b0b41edff867c17103c1db71237641d28f5de28afd71287",
+      "scope": "Container - MIT code + CC-BY-4.0 creative works + applicable upstream terms"
+    },
+    {
+      "path": "KNOWN_LIMITATIONS.md",
+      "bytes": 1842,
+      "sha256": "08c6de9e6cedf00e1f88ae63338ff033d294c0b3a713e1546aee9a1a87a25631",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 5307,
+      "sha256": "74f347bf2a27817656a97ba53ea6f141ea0bd485b2e29fb20311818470b9dd55",
+      "scope": "Licence and notice record - see licenses/SCOPE.md"
+    },
+    {
+      "path": "licenses/CC-BY-4.0.txt",
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "scope": "Licence and notice record - see licenses/SCOPE.md"
+    },
+    {
+      "path": "licenses/MIT.txt",
+      "bytes": 1068,
+      "sha256": "41a57788f3bd08524b435e1364e84aeb49b1f6bbd5dc9414ffccc1526bc2e2d1",
+      "scope": "Licence and notice record - see licenses/SCOPE.md"
+    },
+    {
+      "path": "licenses/SCOPE.md",
+      "bytes": 4061,
+      "sha256": "c90930bb17197894806e6e63c22fed1143a6c4753721c42fb2a61fe9dc0ded9c",
+      "scope": "Licence and notice record - see licenses/SCOPE.md"
+    },
+    {
+      "path": "LICENSING.md",
+      "bytes": 3206,
+      "sha256": "0b5bbad75b864794fd8b786999a97ce9496cf6d972184d535f951f13ecd0f950",
+      "scope": "CC-BY-4.0 prose"
+    },
+    {
+      "path": "MUSIC_AUTHORING.md",
+      "bytes": 10541,
+      "sha256": "d1613a55b920f0ac7caf5acc091beb69abb81e009995230b42bd271bfe771d7d",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "notices/Apache-2.0.txt",
+      "bytes": 11548,
+      "sha256": "86ae51c591e742d80ce56823d35e2e176b53e38a99bd8499c85dae31ef4fe1f7",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/Barlow-OFL.txt",
+      "bytes": 4377,
+      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/Cargo-notices.txt",
+      "bytes": 605083,
+      "sha256": "ca8be38b2b933b0d8d466103e135a13d7df334f8e6cbe98ace8f0a532f6fad07",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/CC0-1.0.txt",
+      "bytes": 7003,
+      "sha256": "5f3ab0cf6f7ebe92efe4b83213131c617d308d164eeefd5da230373640b0c226",
+      "scope": "CC0-1.0 legal text"
+    },
+    {
+      "path": "notices/components.json",
+      "bytes": 121296,
+      "sha256": "979984a9a9f713076e6c5960bcfb055ce2db48477547436d88111eb5031ca829",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/covered-sources/symphonia-0.5.5.crate",
+      "bytes": 12085,
+      "sha256": "5773a4c030a19d9bfaa090f49746ff35c75dfddfa700df7a5939d5e076a57039",
+      "scope": "MPL-2.0 - unmodified third-party source"
+    },
+    {
+      "path": "notices/covered-sources/symphonia-bundle-flac-0.5.5.crate",
+      "bytes": 24141,
+      "sha256": "c91565e180aea25d9b80a910c546802526ffd0072d0b8974e3ebe59b686c9976",
+      "scope": "MPL-2.0 - unmodified third-party source"
+    },
+    {
+      "path": "notices/covered-sources/symphonia-bundle-mp3-0.5.5.crate",
+      "bytes": 61019,
+      "sha256": "4872dd6bb56bf5eac799e3e957aa1981086c3e613b27e0ac23b176054f7c57ed",
+      "scope": "MPL-2.0 - unmodified third-party source"
+    },
+    {
+      "path": "notices/covered-sources/symphonia-codec-pcm-0.5.5.crate",
+      "bytes": 6795,
+      "sha256": "4e89d716c01541ad3ebe7c91ce4c8d38a7cf266a3f7b2f090b108fb0cb031d95",
+      "scope": "MPL-2.0 - unmodified third-party source"
+    },
+    {
+      "path": "notices/covered-sources/symphonia-codec-vorbis-0.5.5.crate",
+      "bytes": 25527,
+      "sha256": "f025837c309cd69ffef572750b4a2257b59552c5399a5e49707cc5b1b85d1c73",
+      "scope": "MPL-2.0 - unmodified third-party source"
+    },
+    {
+      "path": "notices/covered-sources/symphonia-core-0.5.5.crate",
+      "bytes": 99682,
+      "sha256": "ea00cc4f79b7f6bb7ff87eddc065a1066f3a43fe1875979056672c9ef948c2af",
+      "scope": "MPL-2.0 - unmodified third-party source"
+    },
+    {
+      "path": "notices/covered-sources/symphonia-format-ogg-0.5.5.crate",
+      "bytes": 24285,
+      "sha256": "2b4955c67c1ed3aa8ae8428d04ca8397fbef6a19b2b051e73b5da8b1435639cb",
+      "scope": "MPL-2.0 - unmodified third-party source"
+    },
+    {
+      "path": "notices/covered-sources/symphonia-format-riff-0.5.5.crate",
+      "bytes": 17993,
+      "sha256": "c2d7c3df0e7d94efb68401d81906eae73c02b40d5ec1a141962c592d0f11a96f",
+      "scope": "MPL-2.0 - unmodified third-party source"
+    },
+    {
+      "path": "notices/covered-sources/symphonia-metadata-0.5.5.crate",
+      "bytes": 24184,
+      "sha256": "36306ff42b9ffe6e5afc99d49e121e0bd62fe79b9db7b9681d48e29fa19e6b16",
+      "scope": "MPL-2.0 - unmodified third-party source"
+    },
+    {
+      "path": "notices/covered-sources/symphonia-utils-xiph-0.5.5.crate",
+      "bytes": 6617,
+      "sha256": "ee27c85ab799a338446b68eec77abf42e1a6f1bb490656e121c6e27bfbab9f16",
+      "scope": "MPL-2.0 - unmodified third-party source"
+    },
+    {
+      "path": "notices/covered-sources/triple_buffer-8.1.1.crate",
+      "bytes": 29638,
+      "sha256": "420466259f9fa5decc654c490b9ab538400e5420df8237f84ecbe20368bcf72b",
+      "scope": "MPL-2.0 - unmodified third-party source"
+    },
+    {
+      "path": "notices/float-cmp.txt",
+      "bytes": 1075,
+      "sha256": "40be1e77825d7e49485a2e43d89bed29dfff29f8f529e71d3c683656021f0d08",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/llvm-mingw.txt",
+      "bytes": 15141,
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/meshoptimizer.txt",
+      "bytes": 1189,
+      "sha256": "f4cc825d4e2d1ac2e5e90669d40cdf596e9087a3a518859b8e09ef22aee4a634",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/MinGW-w64.txt",
+      "bytes": 2326,
+      "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/MPL-2.0.txt",
+      "bytes": 16724,
+      "sha256": "4b89d4518bd135ab4ee154a7bce722246b57a98c3d7efc1a09409898160c2bd1",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/NotoSansJP-OFL.txt",
+      "bytes": 4504,
+      "sha256": "1d423d793d877d733e260be934d02c2530e7fc3319586715e7ca432e8dcfbbae",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/Rayon-MIT.txt",
+      "bytes": 1071,
+      "sha256": "0621878e61f0d0fda054bcbe02df75192c28bde1ecc8289cbd86aeba2dd72720",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/Rust-Apache-2.0.txt",
+      "bytes": 10280,
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/Rust-BSD-2-Clause.txt",
+      "bytes": 1267,
+      "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/Rust-ISC.txt",
+      "bytes": 730,
+      "sha256": "0ff61769b238634e042ab759dddfd104a8e69d091e3600ae3410e401a6164381",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/Rust-LLVM-exception.txt",
+      "bytes": 919,
+      "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/Rust-MIT.txt",
+      "bytes": 1078,
+      "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/Rust-NCSA.txt",
+      "bytes": 1676,
+      "sha256": "39cb0234065c92b9e6cee3830cbb52b1aa289aa8fe9ba2e66730fec5cf05c630",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/Rust-standard-library.txt",
+      "bytes": 1455866,
+      "sha256": "f34c32a7ae6716277ed76a4a14852f169d43a49215d4ece2502e2e1f93bb58b8",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/Rust-Unicode-3.0.txt",
+      "bytes": 1995,
+      "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/SDL3.txt",
+      "bytes": 884,
+      "sha256": "1c040b8271b37e5076359f8fd54240e371114112924d2df81ef87c7d6a1dfdfd",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "notices/Spade-MIT.txt",
+      "bytes": 1064,
+      "sha256": "fc1a4c9482e823f450af4c85471ca6e58d1fd0b3bd0998be4547b1be4a5bc4af",
+      "scope": "Third-party notices and records - THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "QUICKSTART.md",
+      "bytes": 5651,
+      "sha256": "be0a9fceab9951503fbf93d57e4f7fa2c7bc37aff8ffd51ae3d999215927ba68",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3896,
+      "sha256": "be4d9db5a7b40ef119f404d38f779e411cadb3cd7a75495f7f19bac239419da9",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "bytes": 2203,
+      "sha256": "37686f06cdaa148bc0a6f1de4c152d4b11d07b75d9e70ae62b481144cde2204c",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 3960,
+      "sha256": "8a31037bc3fc24414acb1ddf80e39d5e3a3857bea390d234bd1dc2d5b604e998",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 3523,
+      "sha256": "6f2f98db9ff375e7fb2470c3255fece01ff0256370388cf786a037e554e3d2c0",
+      "scope": "Licence and notice record - see licenses/SCOPE.md"
+    },
+    {
+      "path": "tools/world_pack.py",
+      "bytes": 5307,
+      "sha256": "c87190ec365a4a3606c059c7ac5f12a9ec7bb455911c937847576b2268484469",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "tutorial/main.luau",
+      "bytes": 2063,
+      "sha256": "eb82cc9d081d67b749551cbe350130b75ee07aa2c7f357210364c5bba45de8b6",
+      "scope": "MIT code + CC-BY-4.0 original creative work where present"
+    },
+    {
+      "path": "tutorial/README.md",
+      "bytes": 1962,
+      "sha256": "da821816d0567aed9ae6349a94b12ca6aaf5ccfc00a2550755df4536b9df7fa0",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "tutorial/sail.json",
+      "bytes": 744,
+      "sha256": "d653fa9fa25caab08df03b36434837d2d5dc0394fc9a7f733909560b6ee3c951",
+      "scope": "MIT"
+    },
+    {
+      "path": "verification/toolkit/delivery.py",
+      "bytes": 9219,
+      "sha256": "33b1bef753bbd670492204dbc995990df37c26b7a7909301c0ebd24e72714fd3",
+      "scope": "MIT"
+    },
+    {
+      "path": "verification/toolkit/README.md",
+      "bytes": 1273,
+      "sha256": "c0641b7a5a0fd9860577b9800a6f9cb8cdaa1330d900add51f3413562e636851",
+      "scope": "CC-BY-4.0 prose + MIT code"
+    },
+    {
+      "path": "verification/toolkit/score.py",
+      "bytes": 8099,
+      "sha256": "877009f0e6d5a70ca9a9df435c10cf19d9b8906b8d57497facf369b38efb2f70",
+      "scope": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+id = "math"
+version = "0.1"
+kind = "luau"
+description = "Scalar interpolation, clamping and bounded movement for game rules and animation."
+interface = [
+    "clamp(value: number, minimum: number, maximum: number): number",
+    "lerp(start: number, finish: number, fraction: number): number",
+    "approach(current: number, target: number, max_delta: number): number",
+]
+dependencies = []

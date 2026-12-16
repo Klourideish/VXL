@@ -1,0 +1,11 @@
+id = "lobby"
+version = "0.1"
+kind = "luau"
+runtime = "0.2"
+description = "Manage local player sign-up, select who starts a match, and build balanced teams with deterministic bot fill."
+dependencies = []
+interface = [
+    "new(slots: number, initial_slot: number?): {boolean}",
+    "poll(joined: {boolean}, pressed: (number, Action) -> boolean, options: LobbyOptions?, on_change: ((number, boolean) -> ())?): number?",
+    "roster(joined: {boolean}, options: RosterOptions?): {RosterEntry}",
+]

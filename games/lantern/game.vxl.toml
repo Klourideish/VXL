@@ -1,0 +1,21 @@
+schema = 3
+id = "lantern-line"
+version = "1.0.0"
+title = "Lantern Line"
+description = "A little red parcel van, 262,144 cross streets and a town that remembers every delivery."
+entry = "main.luau"
+runtime = "0.4"
+simulation_hz = 120
+canvas_width = 1720
+players_min = 1
+players_max = 1
+launcher_input = "keyboard-mouse"
+capabilities = ["spatial-render@0.8","spatial-surface@0.1","spatial-construction@0.1","spatial-material@0.4","articulation@0.1","spatial-scene@0.5","world-stream@0.1","physics-3d@0.3"]
+
+[capacity]
+version = 1
+profile = "world"
+
+[capacity.world]
+pending_reads = 160
+commits_per_tick = 64

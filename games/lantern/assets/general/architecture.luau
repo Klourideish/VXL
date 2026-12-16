@@ -1,0 +1,125 @@
+return function(asset,part,box,joint,anchor,collider)
+    local function jamb()
+        part("portal","frame","walnut",0,1.2,0,1.2,2.4,.22)
+        for _,s in {-1,1} do collider(.561*s,1.15,0,.078,2.3,.22) end
+        collider(0,2.352,0,1.2,.096,.22)
+    end
+    asset("door","Hinged door")
+    jamb()
+    local swing=joint("hinge","yaw",1.57,.505,0,.102)
+    box("leaf","joinery",0,1.155,.039,1.01,2.26,.088,swing)
+    part("disc","handle","brass",-.393,1.09,.121,.111,.111,.082,swing)
+    collider(0,1.155,.039,1.01,2.26,.088,swing)
+    anchor("grip",-.393,1.09,.162,swing)
+    asset("jamb","Door frame")
+    jamb()
+    anchor("hinge",.505,0,.102)
+    asset("slider","Sliding door")
+    box("track","iron",0,2.354,0,2.4,.092,.18)
+    local slide=joint("rail","x",1.14,-.58,2.3,0)
+    box("panel","glass",-.58,1.16,0,1.12,2.27,.065,slide)
+    box("pull","steel",-1,1.21,.07,.055,.48,.075,slide)
+    collider(-.58,1.16,0,1.12,2.27,.065,slide)
+    asset("roller","Warehouse lift")
+    box("hood","iron",0,3.13,.02,4.26,.26,.4)
+    for _,s in {-1,1} do
+        box("rail","steel",s*2.06,1.5,0,.12,3,.18)
+        collider(s*2.06,1.5,0,.12,3,.18)
+    end
+    local lift=joint("lift","y",2.84,0,3,-.24)
+    box("curtain","zinc",0,1.54,-.24,3.965,2.86,.072,lift)
+    box("edge","hazard",0,.065,-.24,3.96,.09,.1,lift)
+    collider(0,1.495,-.24,3.96,2.95,.1,lift)
+    local function frame()
+        part("frame","trim","whitewash",0,.7,0,1.4,1.4,.23)
+    end
+    asset("window","Cross window")
+    frame()
+    box("pane","glass",0,.7,0,1.26,1.232,.04)
+    box("trim","whitewash",0,.7,.057,.051,1.232,.07)
+    box("trim","whitewash",0,.76,.057,1.26,.056,.07)
+    asset("casement","Casement window")
+    frame()
+    local latch=joint("casement","yaw",1.38,.603,.7,.116)
+    part("frame","sash","oak",0,.7,.061,1.206,1.18,.076,latch)
+    box("pane","glass",0,.7,.061,1.085,1.038,.04,latch)
+    for _,s in {-1,1} do
+        collider(s*.665,.7,0,.07,1.4,.23) collider(0,.7+s*.658,0,1.26,.084,.23)
+    end
+    collider(0,.7,.061,1.206,1.18,.076,latch)
+    asset("light","Clerestory")
+    part("frame","trim","iron",0,.35,0,2,.7,.19)
+    box("pane","glass",0,.35,0,1.8,.616,.05)
+    for i=-1,1 do box("trim","iron",i*.455,.35,.045,.045,.616,.052) end
+    asset("shutters","Pair of shutters")
+    for _,s in {-1,1} do
+        local leaf=joint(if s==1 then "west" else "east","yaw",s*2.86,s*.7,.7,.045)
+        box("leaf","deck",s*.357,.7,0,.68,1.4,.069,leaf)
+        for _,y in {.2,1.2} do box("strap","iron",s*.37,y,.042,.58,.08,.02,leaf) end
+        collider(s*.357,.7,0,.68,1.4,.069,leaf)
+    end
+    asset("arch","Stone arch")
+    part("arch","masonry","sandstone",0,1.5,0,2.8,3,.46)
+    for _,s in {-1,1} do collider(s*1.246,1.18,0,.308,2.36,.46) end
+    collider(0,2.735,0,2.8,.53,.46)
+    asset("fence","Garden fence")
+    for _,y in {.22,.68} do box("rails","oak",0,y,-.055,2,.085,.065) end
+    for i=-3,3 do
+        box("pickets","whitewash",i*.283,.5,0,.175,.92,.045)
+        part("gable","pickets","whitewash",i*.283,1,0,.175,.08,.045)
+    end
+    asset("rail","Safety rail")
+    for _,x in {-.96,.96} do box("post","iron",x,.51,0,.08,1.02,.08) end
+    for _,y in {.46,1.06} do box("bar","sun",0,y,0,2,.08,.091) end
+    asset("gate","Garden gate")
+    for _,x in {-.93,.93} do
+        box("posts","walnut",x,.6,0,.14,1.2,.14)
+        collider(x,.6,0,.14,1.2,.14)
+    end
+    local gate=joint("gate","yaw",1.72,.82,0,.069)
+    for _,y in {.25,.79} do box("rails","oak",0,y,0,1.64,.14,.08,gate) end
+    box("brace","oak",0,.52,.065,1.54,.1,.05,gate,.335)
+    box("latch","brass",-.74,.8,.088,.13,.11,.096,gate)
+    collider(0,.54,0,1.64,.73,.09,gate)
+    asset("bollard","Bollard")
+    part("post","body","sun",0,.43,0,.17,.17,.86,nil,0,math.pi/2)
+    part("post","cap","iron",0,.9,0,.2,.2,.08,nil,0,math.pi/2)
+    asset("awning","Shop awning")
+    box("cover","linen",0,.25,.46,2,.075,1,nil,0,.39)
+    box("hem","poppy",0,.037,.924,2,.14,.06)
+    anchor("fixing",0,.44,0)
+    asset("ladder","Ladder")
+    for _,x in {-.34,.34} do box("rails","walnut",x,1.5,0,.072,3,.095) end
+    for i=1,9 do box("rungs","maple",0,i*.3,0,.608,.066,.076) end
+    asset("lamp","Street lantern")
+    part("taper","post","iron",0,1.48,0,.154,2.96,.154)
+    part("post","base","iron",0,.24,0,.28,.28,.48,nil,0,math.pi/2)
+    part("shade","globe","chalk",0,3.19,0,.44,.46,.44,nil,math.pi)
+    part("cone","cap","iron",0,3.58,0,.61,.32,.61)
+    anchor("light",0,3.19,0)
+    asset("sign","Wayfinding sign")
+    box("post","iron",0,.98,0,.092,1.96,.092)
+    part("chamfer","face","lagoon",0,1.76,.09,1.15,.5,.085)
+    anchor("art",0,1.76,.133)
+    asset("vent","Wall vent")
+    part("frame","rim","steel",0,.35,0,1,.7,.16)
+    for i=1,5 do box("slats","iron",0,i*.111,.034,.89,.042,.17,nil,0,.54) end
+    asset("barrier","Boom barrier")
+    box("pillar","iron",1.45,.63,0,.36,1.26,.35)
+    local arm=joint("arm","roll",-1.48,1.45,1,.25)
+    box("beam","hazard",0,1,.25,3.57,.18,.104,arm)
+    part("disc","hub","poppy",1.45,1,.307,.33,.33,.12,arm)
+    collider(1.45,.63,0,.36,1.26,.35) collider(0,1,.25,3.57,.18,.104,arm)
+    asset("court","Practice court")
+    box("paint","court",0,.024,0,7.5,11,.048,nil,0,-math.pi/2)
+    asset("hoop","Basketball hoop")
+    box("post","iron",0,1.635,0,.121,3.27,.121)
+    box("board","whitewash",0,3.128,.115,1.65,1,.108)
+    part("tyre","target","poppy",0,2.97,.474,.612,.612,.066,nil,0,math.pi/2)
+    anchor("goal",0,2.97,.474)
+    collider(0,1.635,0,.121,3.27,.121) collider(0,3.128,.115,1.65,1,.108)
+    asset("chimney","Chimney stack")
+    box("stack","brick",0,.85,0,.57,1.7,.57)
+    box("crown","granite",0,1.77,0,.71,.14,.71)
+    part("post","pot","clay",0,1.99,0,.31,.31,.3,nil,0,math.pi/2)
+end

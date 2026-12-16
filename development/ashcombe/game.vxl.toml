@@ -1,0 +1,41 @@
+schema = 3
+id = "ashcombe"
+title = "Ashcombe | Living room no. 1"
+description = "Residential collection 001. Room and catalogue views."
+version = "0.1.0"
+runtime = "0.4"
+entry = "main.luau"
+players_min = 1
+players_max = 1
+launcher_input = "keyboard-mouse"
+canvas_width = 1280
+simulation_hz = 60
+capabilities = ["spatial-construction@0.1","spatial-material@0.4","spatial-optics@0.1","spatial-render@0.8"]
+
+[[assets]]
+from = "shared/ashcombe@0.1/collection.luau"
+to = "assets/ashcombe/collection.luau"
+
+[[assets]]
+from = "shared/ashcombe@0.1/parts.luau"
+to = "assets/ashcombe/parts.luau"
+
+[[assets]]
+from = "shared/ashcombe@0.1/finishes.luau"
+to = "assets/ashcombe/finishes.luau"
+
+[[assets]]
+from = "shared/ashcombe@0.1/seating.luau"
+to = "assets/ashcombe/seating.luau"
+
+[[assets]]
+from = "shared/ashcombe@0.1/woodwork.luau"
+to = "assets/ashcombe/woodwork.luau"
+
+[[assets]]
+from = "shared/ashcombe@0.1/fittings.luau"
+to = "assets/ashcombe/fittings.luau"
+
+[[assets]]
+from = "shared/ashcombe@0.1/textiles.luau"
+to = "assets/ashcombe/textiles.luau"

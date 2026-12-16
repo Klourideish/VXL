@@ -1,0 +1,12 @@
+id = "camera"
+version = "0.1"
+kind = "luau"
+description = "Clip and transform independent 2D camera views. Follow targets with world limits, query visible world bounds, and convert coordinates."
+dependencies = []
+interface = [
+    "draw(view: View, render: () -> ()): ()",
+    "world_to_screen(view: View, world_x: number, world_y: number): (number, number)",
+    "screen_to_world(view: View, screen_x: number, screen_y: number): (number, number)",
+    "bounds(view: View): (number, number, number, number)",
+    "follow(view: View, target_x: number, target_y: number, dt: number, settings: Follow): ()",
+]

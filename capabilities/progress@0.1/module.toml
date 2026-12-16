@@ -1,0 +1,17 @@
+id = "progress"
+version = "0.1"
+runtime = "0.2"
+kind = "luau"
+description = "Versioned save codecs, campaign prerequisites, ordered checkpoints, compact collectible flags and timed charges."
+dependencies = []
+interface = [
+    "read(defaults: T, codec: {decode: (string) -> (T?, string?)}): (T, string?)",
+    "write(data: any, codec: {encode: (any) -> (string?, string?)}): (boolean, string?)",
+    "json(schema: number, migrate: ((data: any, schema: number) -> (any, string?))?): Codec",
+    "unlocked(cleared: {[any]: boolean}, requires: (string | number | {string | number})?): boolean",
+    "checkpoint(checkpoints: {[any]: number}, stage: string | number, ordinal: number): boolean",
+    "has(mask: number, index: number): boolean",
+    "collect(mask: number, index: number): (number, boolean)",
+    "count(mask: number): number",
+    "charge(value: number, active: boolean, dt: number, seconds: number, decay: number): (number, boolean)",
+]

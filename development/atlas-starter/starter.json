@@ -1,0 +1,54 @@
+{
+  "ticks": 160,
+  "simulation_hz": 120,
+  "events": [
+    {
+      "tick": 0,
+      "player": 1,
+      "action": "a",
+      "down": true
+    },
+    {
+      "tick": 1,
+      "player": 1,
+      "action": "a",
+      "down": false
+    },
+    {
+      "tick": 26,
+      "player": 1,
+      "action": "a",
+      "down": true
+    },
+    {
+      "tick": 27,
+      "player": 1,
+      "action": "a",
+      "down": false
+    },
+    {
+      "tick": 76,
+      "player": 1,
+      "action": "a",
+      "down": true
+    },
+    {
+      "tick": 77,
+      "player": 1,
+      "action": "a",
+      "down": false
+    }
+  ],
+  "checks": [
+    {
+      "tick": 160,
+      "path": "index",
+      "equals": 4
+    },
+    {
+      "tick": 160,
+      "path": "ready",
+      "equals": true
+    }
+  ]
+}

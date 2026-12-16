@@ -1,0 +1,15 @@
+id = "pose-kit"
+version = "0.1"
+runtime = "0.4"
+kind = "luau"
+description = "Author named assemblies and graph inputs, resolve world attachments, retain bounded history and memoize pure socket samples."
+dependencies = ["spatial-assembly@0.1", "character-pose@0.1", "pose-snapshot@0.1", "articulation@0.1", "spatial-render@0.8"]
+interface = [
+    "study(spec: Study): Model",
+    "new(definition: NamedAssembly): RigTemplate",
+    "graph(count: number): Graph",
+    "layout(fields: {Field}): InputLayout",
+    "history(capacity: number): SocketHistory",
+    "cache(capacity: number): SocketCache",
+    "checkedClearance(report: Clearance, minimum: number): number",
+]

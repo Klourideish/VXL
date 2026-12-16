@@ -1,0 +1,13 @@
+id = "beatmap"
+version = "0.1"
+kind = "luau"
+runtime = "0.3"
+description = "Validate and write lane charts, read beat and section markers, and find timeline positions."
+dependencies = []
+interface = [
+    "chart(text: string?, lanes: number, duration: number): ({Note}?, string?)",
+    "encode(notes: {Note}): string",
+    "grid(text: string?, duration: number): ({beats: {Beat}, sections: {Section}}?, string?)",
+    "lower_bound(rows: {{t: number}}, time: number): number",
+    "phase(beats: {Beat}, time: number, period: number): (number, number, number)",
+]

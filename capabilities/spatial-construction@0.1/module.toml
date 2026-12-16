@@ -1,0 +1,16 @@
+id = "spatial-construction"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+description = "Profile solids, implicit surfaces, prepared UVs, mesh diagnostics and posed clearance."
+dependencies = []
+native_requires = ["spatial.mesh@1", "spatial.view@1", "spatial.draw@1"]
+interface = [
+    "extrude(options: Profile): MeshData",
+    "inset(contours: {{number}}, width: number): {{number}}",
+    "field(options: Field): MeshData",
+    "mesh(data: MeshData): Mesh",
+    "mapping(mesh: Mesh): {number}",
+    "inspect(mesh: MeshData | Mesh | SurfaceSheet, options: Inspection?): Report",
+    "clearance(a: Geometry, b: Geometry, options: Clearance?): DistanceReport",
+]

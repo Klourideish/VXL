@@ -1,0 +1,36 @@
+id = "motion"
+version = "0.1"
+runtime = "0.4"
+kind = "luau"
+description = "Sample multichannel curves, layers and damped followers. Advance independent clocks with ordered markers for animation, gameplay, audio and score capture."
+dependencies = []
+interface = [
+    "track(rows: {{number}}, options: TrackOptions?): Track",
+    "Track:sample(time: number, out: Pose?): Pose",
+    "curve(time: number, rows: {{number}}): ...number",
+    "ease(time: number, first: number, last: number): number",
+    "hold(time: number, start: number, up: number, down: number, finish: number): number",
+    "arc(time: number, first: number, last: number): number",
+    "ring(time: number, start: number, cycle: number, decay: number): number",
+    "phase(current: number, distance: number, stride: number, offset: number?): number",
+    "spring(state: Spring, goal: number, omega: number, damping: number, dt: number): number",
+    "layer(base: Pose, overlay: Pose, weight: number, options: LayerOptions?, out: Pose?): Pose",
+    "slerp(a: {number}, b: {number}, weight: number): {number}",
+    "transition(initial: Pose): Transition",
+    "Transition:start(target: Pose, duration: number, options: LayerOptions?): Pose",
+    "Transition:advance(dt: number, target: Pose?): Pose",
+    "clock(duration: number, cues: {Cue}?, options: ClockOptions?): Clock",
+    "Clock:advance(dt: number, tick: number?, substep: number?): {Event}",
+    "Clock:step(tick: number?, substep: number?): {Event}",
+    "Clock:seek(elapsed: number): number",
+    "Clock:hitstop(steps: number): ()",
+    "Clock:sample(alpha: number): number",
+    "Clock:read(consumer: string, emit: (Event) -> ()): number",
+    "merge(batches: {{Event}}): {Event}",
+    "catalog(kit: any): any",
+    "bank(prefixOrMap: string | {[string]: string}, moves: {any}?, runtime: VxlRuntime?): Bank",
+    "score(hz: number, capacity: number?): Score",
+    "Score:add(event: Event, path: string, pan: number?, gain: number?, loop: boolean?): number",
+    "Score:stop(tick: number, id: number, substep: number?): ()",
+    "Score:export(ticks: number): ScoreData",
+]

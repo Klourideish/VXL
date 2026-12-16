@@ -1,0 +1,19 @@
+id = "physical-character"
+version = "0.2"
+runtime = "0.4"
+kind = "luau"
+description = "Athletic articulation with rhythm-aware footwork, controllable airborne rotations, targeted physical grip, and editable movement poses."
+interface = [
+    "spawn(world: World, options: AthleticCharacterOptions?): AthleticCharacter",
+    "bind(options: PhysicalCharacterOptions?): PhysicalCharacterBind",
+    "AthleticCharacter:drive(intent: AthleticCharacterIntent): ()",
+    "AthleticCharacter:state(): AthleticCharacterState",
+    "AthleticCharacter:pose(action: string | AthleticPose, strength: number?): ()",
+    "AthleticCharacter:attach(side: number | string, target: number, localX: number?, localY: number?, localZ: number?): boolean",
+    "AthleticCharacter:impulse(x: number, y: number, z: number): ()",
+    "AthleticCharacter:disrupt(severity: number, side: number?, forward: number?): ()",
+    "AthleticCharacter:reset(x: number, y: number, z: number, yaw: number?): ()",
+    "AthleticCharacter:incapacitate(): ()",
+    "AthleticCharacter:remove(): boolean",
+]
+dependencies = ["physics-3d@0.3"]

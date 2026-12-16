@@ -1,0 +1,11 @@
+id = "pose-snapshot"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+description = "Read committed assembly nodes, effective part poses and sparse skinned surface sockets in a bounded batch."
+dependencies = []
+native_provides = ["pose.snapshot@1"]
+native_requires = ["spatial.assembly@1"]
+interface = [
+    "read(actor: AssemblyActor, request: SnapshotRequest): ResolvedSnapshot",
+]

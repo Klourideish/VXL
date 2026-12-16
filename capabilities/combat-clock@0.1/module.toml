@@ -1,0 +1,13 @@
+id = "combat-clock"
+version = "0.1"
+kind = "luau"
+runtime = "0.2"
+description = "Deterministic action buffering, attack phases, cancel windows, threshold events, and hitstop."
+dependencies = []
+interface = [
+    "update_buffer(remaining: number, pressed: boolean, duration: number, dt: number): number",
+    "phase(age: number, first: number, last: number, total: number, include_end: boolean?): 'windup' | 'active' | 'recovery' | 'done'",
+    "cancel_ready(age: number, first: number, last: number, buffer_remaining: number): boolean",
+    "hitstop(remaining: number, dt: number): (number, boolean)",
+    "crossed(previous: number, age: number, threshold: number): boolean",
+]

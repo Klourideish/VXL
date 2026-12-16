@@ -1,0 +1,24 @@
+id = "companion"
+version = "0.3"
+kind = "native"
+runtime = "0.4"
+description = "Companion and Pocket sessions with private interactive drawing surfaces and addressed edit acknowledgements."
+dependencies = []
+native_provides = ["companion.session@1", "companion.pocket@1", "companion.ink@1"]
+interface = [
+    "open(options: VxlPocketOptions): (VxlPocketInkSession?, string?)",
+    "VxlPocketInkSession:info(): VxlPocketInfo",
+    "VxlPocketInkSession:qr(): {string}",
+    "VxlPocketInkSession:apk_qr(): {string}?",
+    "VxlPocketInkSession:players(): {VxlPocketPlayer}",
+    "VxlPocketInkSession:poll(): {VxlPocketInkEvent}",
+    "VxlPocketInkSession:diagnostics(): VxlPocketDiagnostics",
+    "VxlPocketInkSession:admission(accepting: boolean): (boolean, string?)",
+    "VxlPocketInkSession:view(player_id: number, view: VxlPocketInkView?): (boolean, string?, string?)",
+    "VxlPocketInkSession:public(view: VxlCompanionView?): (boolean, string?, string?)",
+    "VxlPocketInkSession:remove(player_id: number): (boolean, string?)",
+    "VxlPocketInkSession:microphone(player_id: number): VxlPocketMicrophone?",
+    "VxlPocketInkSession:ink_ack(player_id: number, surface: string, seq: number): (boolean, string?)",
+    "VxlPocketInkSession:ink_sync(player_id: number, surface: string, seq: number, ops: {VxlPocketInkOperation}, done: boolean): (boolean, string?)",
+    "VxlPocketInkSession:close(): ()",
+]

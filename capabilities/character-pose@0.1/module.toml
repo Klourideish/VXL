@@ -1,0 +1,13 @@
+id = "character-pose"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+description = "Compile numerical articulation, IK and attachment formulas once, then prepare ordered batches of spatial assembly actors with same-tick anchors and rigid skin palettes."
+dependencies = []
+native_provides = ["character.pose@1"]
+native_requires = ["spatial.assembly@1"]
+interface = [
+    "compile(definition: PoseGraph): PoseProgram",
+    "prepare(jobs: {PoseRequest}): {{[string]: Matrix}}",
+    "stats(): PoseStats",
+]

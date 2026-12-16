@@ -1,0 +1,11 @@
+id = "spatial-deform"
+version = "0.1"
+runtime = "0.4"
+kind = "luau"
+description = "Compile connected Deform contours into resident weighted vector surfaces and turn 2D bind-to-pose transforms into GPU palettes."
+dependencies = ["deform@0.1", "spatial-render@0.8"]
+interface = [
+    "mesh(contour: Contour, options: {indices: {number}?, colors: {string}?, correction_knots: {number}?}?): Mesh",
+    "matrix(a: number, b: number, c: number, d: number, tx: number, ty: number, depth: number?, out: Matrix?): Matrix",
+    "palette(bones: {Affine}, out: {Matrix}?): {Matrix}",
+]

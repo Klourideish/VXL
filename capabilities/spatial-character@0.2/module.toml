@@ -1,0 +1,18 @@
+id = "spatial-character"
+version = "0.2"
+runtime = "0.4"
+kind = "luau"
+description = "Build static and rigid-bone retained models with painted surfaces for spatial-render@0.8."
+dependencies = ["spatial-render@0.8"]
+interface = [
+    "builder(): Builder",
+    "builder:box(bone: number, x: number, y: number, z: number, w: number, h: number, d: number, colors: string | BoxColors, bevel: number?)",
+    "builder:polygon(bone: number, color: string, points: {number})",
+    "builder:surface(bone: number, origin: Vec3, right: Vec3, up: Vec3): Surface",
+    "builder:mesh(unskinned: boolean?): Mesh",
+    "surface:polygon(color: string, points: {number}, depth: number?)",
+    "surface:ellipse(color: string, x: number, y: number, rx: number, ry: number, depth: number?, sides: number?)",
+    "surface:stroke(color: string, points: {number}, width: number, depth: number?)",
+    "rig(joints: {Joint}): Rig",
+    "rig:palette(pose: {JointPose}, out: {Matrix}?): {Matrix}",
+]

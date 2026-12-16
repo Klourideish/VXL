@@ -1,0 +1,15 @@
+id = "artwork"
+version = "0.2"
+runtime = "0.4"
+kind = "native"
+description = "Prepare deterministic expressive strokes and layered graphite, ink, paint, washes, hatching and paper artwork."
+dependencies = []
+native_provides = ["artwork.prepare@1"]
+interface = [
+    "stroke_path(path: string, options: VxlArtStroke?): string",
+    "bake(recipe: VxlArtRecipe): buffer",
+    "prepared_rgba(label: string, revision: number, parameters: string, inputs: {string}, width: number, height: number, build: () -> buffer): buffer",
+    "VxlArtImage:replace(rgba: buffer): ()",
+    "image(width: number, height: number, rgba: buffer): VxlArtImage",
+    "boil_frame(seconds: number, frames: number?, fps: number?): number",
+]

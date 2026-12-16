@@ -1,0 +1,43 @@
+.paper-reference,
+.ink-board {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+    border-radius: 0.6rem;
+}
+
+.ink-board {
+    touch-action: none;
+    cursor: crosshair;
+    outline: 1px solid var(--muted);
+}
+
+.browser-ink {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.ink-palette,
+.ink-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.ink-palette button {
+    width: 2.6rem;
+    min-width: 2.6rem;
+    min-height: 2.6rem;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-indent: 3rem;
+    background: var(--swatch);
+    border: 1px solid var(--muted);
+}
+
+.ink-palette button[aria-pressed="true"] {
+    outline: 3px solid var(--text);
+    outline-offset: 1px;
+}

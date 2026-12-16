@@ -1,0 +1,42 @@
+{
+  "simulation_hz": 120,
+  "ticks": 227,
+  "events": [
+    {
+      "tick": 0,
+      "action": "a",
+      "player": 1,
+      "down": true
+    },
+    {
+      "tick": 1,
+      "action": "a",
+      "player": 1,
+      "down": false
+    },
+    {
+      "tick": 223,
+      "action": "a",
+      "player": 1,
+      "down": true
+    },
+    {
+      "tick": 224,
+      "action": "a",
+      "player": 1,
+      "down": false
+    }
+  ],
+  "checks": [
+    {
+      "tick": 1,
+      "path": "score",
+      "equals": 1
+    },
+    {
+      "tick": 227,
+      "path": "score",
+      "equals": 2
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Recipe identities use exact file bytes, including line endings.
+* -text
+*.exe binary
+*.dll binary
+*.png binary
+*.wav binary
+*.crate binary
+*.vxl binary
+*.vxw binary
+*.skin binary

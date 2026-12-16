@@ -1,0 +1,67 @@
+{
+  "release": "vxl-m033-preview.1",
+  "paths": "Relative to the distribution root",
+  "collections": [
+    {
+      "name": "ATLAS 0.2",
+      "components": [
+        {
+          "id": "human@0.2",
+          "guide": "assets/shared/human@0.2/README.md"
+        },
+        {
+          "id": "atlas-light@0.1",
+          "guide": "assets/shared/atlas-light@0.1/README.md"
+        },
+        {
+          "id": "atlas-hair@0.1",
+          "guide": "assets/shared/atlas-hair@0.1/README.md"
+        }
+      ],
+      "examples": [
+        "development/atlas-starter/game.vxl.toml",
+        "development/atlas-hair-portrait/game.vxl.toml"
+      ],
+      "surface_mounts": "assets/shared/atlas-light@0.1/mounts.toml",
+      "provenance": "assets/shared/human@0.2/LICENSES.md"
+    },
+    {
+      "name": "Residential Living Room",
+      "components": [
+        {
+          "id": "ashcombe@0.1",
+          "guide": "assets/shared/ashcombe@0.1/README.md"
+        }
+      ],
+      "examples": [
+        "development/ashcombe/game.vxl.toml"
+      ],
+      "integration": "assets/shared/ashcombe@0.1/INTEGRATION.md",
+      "pieces": [
+        "sofa",
+        "armchair",
+        "coffee_table",
+        "side_table",
+        "tv_cabinet",
+        "bookshelf",
+        "tv",
+        "floor_lamp",
+        "table_lamp",
+        "radiator",
+        "curtains",
+        "rug"
+      ],
+      "finishes": [
+        "oak",
+        "cloth",
+        "stripe",
+        "vent",
+        "glaze",
+        "screen",
+        "shade",
+        "linen",
+        "kilim"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+id = "view-capture"
+version = "0.1"
+runtime = "0.4"
+kind = "native"
+description = "Asynchronous cropped colour captures from the current game canvas for in-game records."
+dependencies = []
+interface = ["request(id: number, x: number, y: number, width: number, height: number): boolean","poll(): (number?, string?)","rgba(frame: string): buffer"]

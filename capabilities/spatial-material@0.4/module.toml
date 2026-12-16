@@ -1,0 +1,15 @@
+id = "spatial-material"
+version = "0.4"
+runtime = "0.4"
+kind = "native"
+description = "Editable layered materials with vector artwork, procedural masks, projected relief patches, filtered normals, roughness and emission on UV-mapped spatial meshes."
+dependencies = []
+native_requires = ["spatial.mesh@1", "spatial.view@1", "spatial.draw@1", "spatial.quality@1"]
+interface = [
+    "sheet(width: number, height: number, rgba: buffer, mip_filter: string?): SurfaceSheet",
+    "prepared_sheet(label: string, revision: number, parameters: string, inputs: {string}, build: () -> SurfaceSheet): SurfaceSheet",
+    "draw(sheet: SurfaceSheet, model: Matrix | SpatialTransform?, settings: MaterialOptions?): ()",
+    "bake(recipe: LayeredMaterialRecipe | string, relief_patch: SpatialMesh | SurfaceSheet?): LayeredMaterial",
+    "bind(mesh: SpatialMesh | SurfaceSheet?, finish: LayeredMaterial | SurfaceSheet, uv: {number}?): SurfaceSheet",
+    "stats(): LayeredMaterialStats",
+]
